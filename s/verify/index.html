@@ -5,7 +5,7 @@ description: Check a file's SHA-256 fingerprint in your browser. Nothing is uplo
 ---
 <p class="kicker"><a href="/s/">&larr; Sessions</a></p>
 <h1>Verify a file</h1>
-<p class="lede">Pick a file and this page computes its SHA-256 fingerprint right in your browser. Nothing is uploaded.</p>
+<p class="lede">Pick a file and this page computes its SHA-256 fingerprint right in your browser. Nothing is uploaded. Compare it with the fingerprint on the session page.</p>
 
 <div class="drop" id="drop">
   <p>Drop a file here, or choose one:</p>
@@ -25,7 +25,7 @@ description: Check a file's SHA-256 fingerprint in your browser. Nothing is uplo
   <li>Go to <a href="https://opentimestamps.org">opentimestamps.org</a>, open the <strong>Stamp &amp; Verify</strong> tab, and drop the <code>.ots</code> file and the original file together.</li>
   <li>It shows when the file's fingerprint was anchored in the Bitcoin blockchain. If it says the proof is still pending, check again later.</li>
 </ol>
-<p class="note">The fingerprint you compute here should match the hash on the session page. For the target, that hash was posted before the session started.</p>
+<p class="note">The fingerprint you compute here should match the one on the session page. For the target, that fingerprint was posted before the session started. For the locked session, it was posted before the reveal. A match means the file is unchanged. To check <em>when</em> it was stamped, use the <code>.ots</code> proof at OpenTimestamps, as above.</p>
 
 <script>
 (function () {

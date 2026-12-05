@@ -42,3 +42,5 @@ h2{font-size:1.3rem;margin:2.4rem 0 .8rem}h3{font-size:1.05rem;margin:0 0 .3rem}
 .field{width:100%;max-width:40rem;font:.9rem var(--mono);padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
 .result{margin-top:1rem;font-weight:600}.result.ok{color:var(--accent)}.result.bad{color:#f87171}
 button.btn{background:none;color:var(--accent);font:inherit;cursor:pointer}
+
+.hint{display:block;color:var(--muted);font-size:.85rem;font-weight:400;margin-top:.2rem}
