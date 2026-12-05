@@ -23,6 +23,12 @@ defaults:
     values:
       layout: blog_qr
       sitemap: false
+  - scope:
+      path: ""
+      type: sessions
+    values:
+      layout: session
+      description: A drawing session with a target committed by hash and timestamped proofs.
 # Telegram username without the @ (e.g. telegram: someuser). Leave empty to hide the link.
 telegram: jamescockerham
 collections:
@@ -32,6 +38,9 @@ collections:
   blog_qr:
     output: true
     permalink: /b/:slug/qr/
+  sessions:
+    output: true
+    permalink: /s/:slug/
 # Full profile URLs. Leave empty to hide the link.
 rumble_url: https://rumble.com/user/JamesCockerham
 robinhood_url: https://robinhood.com/social/profiles/jamesocockerham

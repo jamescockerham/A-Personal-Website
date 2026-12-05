@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% assign base = "/assets/sessions/" | append: page.slug | append: "/" %}
+{% assign exact = true %}{% if page.time_display == "date" %}{% assign exact = false %}{% endif %}
+{% assign vurl = page.verify_url | default: "/s/verify/" %}
+{% capture start_txt %}{% if exact %}{{ page.start_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% else %}{{ page.start_time | date: "%b %-d, %Y" }}{% endif %}{% endcapture %}
+{% capture lock_txt %}{% if exact %}{{ page.lock_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% else %}{{ page.lock_time | date: "%b %-d, %Y" }}{% endif %}{% endcapture %}
+<p class="kicker"><a href="/s/">&larr; Sessions</a></p>
+<article class="post session">
+  <h1>{{ page.title }}</h1>
+  <p class="post-meta">TRN <span class="mono">{{ page.trn }}</span>{% if page.revealed != true %}<span class="badge">pending reveal</span>{% endif %}</p>
+  {% if page.revealed == true and page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+
+  {% if page.revealed == true %}
+  <div class="pair">
+    {% if page.canvas %}<figure><a href="{{ base }}{{ page.canvas }}"><img src="{{ base }}{{ page.canvas }}" alt="Canvas from session {{ page.trn }}" loading="lazy"></a><figcaption>Canvas</figcaption></figure>{% endif %}
+    {% if page.target %}<figure><a href="{{ base }}{{ page.target }}"><img src="{{ base }}{{ page.target }}" alt="Revealed target for session {{ page.trn }}" loading="lazy"></a><figcaption>Revealed target</figcaption></figure>{% endif %}
+  </div>
+  {% endif %}
+
+  <table class="hashes">
+    <tr><th scope="row">TRN</th><td><code>{{ page.trn }}</code></td></tr>
+    <tr><th scope="row">Started</th><td>{{ start_txt }}</td></tr>
+    {% if page.revealed == true %}<tr><th scope="row">Locked</th><td>{{ lock_txt }}</td></tr>{% endif %}
+    {% if page.revealed == true and page.tags.size > 0 %}<tr><th scope="row">Tags</th><td>{% for t in page.tags %}<span class="tag">{{ t }}</span> {% endfor %}</td></tr>{% endif %}
+    <tr><th scope="row">Target SHA-256{% unless page.revealed == true %} (committed at start){% endunless %}</th><td><code>{{ page.target_sha256 }}</code></td></tr>
+    {% if page.revealed == true %}<tr><th scope="row">Session SHA-256 (at lock)</th><td><code>{{ page.session_sha256 }}</code></td></tr>{% endif %}
+  </table>
+
+  <h2>Downloads</h2>
+  <ul class="downloads">
+  {% if page.revealed == true %}
+    {% if page.canvas %}<li><a href="{{ base }}{{ page.canvas }}" download>Canvas ({{ page.canvas }})</a></li>{% endif %}
+    {% if page.target %}<li><a href="{{ base }}{{ page.target }}" download>Target ({{ page.target }})</a></li>{% endif %}
+    {% if page.log %}<li><a href="{{ base }}{{ page.log }}" download>Session log ({{ page.log }})</a></li>{% endif %}
+    {% for o in page.ots %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}<li><a href="{{ ourl }}" download>Timestamp proof ({{ o }})</a></li>{% endfor %}
+  {% else %}
+    {% assign shown = false %}
+    {% if page.target_ots %}
+      {% assign o = page.target_ots %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}
+      <li><a href="{{ ourl }}" download>Target timestamp proof ({{ o }})</a></li>{% assign shown = true %}
+    {% else %}
+      {% for o in page.ots %}{% if o contains "target" %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}<li><a href="{{ ourl }}" download>Target timestamp proof ({{ o }})</a></li>{% assign shown = true %}{% endif %}{% endfor %}
+      {% if shown == false and page.ots.size > 0 %}{% assign o = page.ots | first %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}<li><a href="{{ ourl }}" download>Target timestamp proof ({{ o }})</a></li>{% assign shown = true %}{% endif %}
+    {% endif %}
+    {% if shown == false %}<li>Timestamp proof not posted yet.</li>{% endif %}
+  {% endif %}
+  </ul>
+
+  <p><a class="btn" href="{{ vurl }}">Verify</a></p>
+
+  {% if page.revealed != true %}<p class="note">The target image and the rest of this session will be posted after the reveal. The target hash above was committed before the session started.</p>{% endif %}
+
+  {% if page.revealed == true %}{{ content }}{% endif %}
+
+  <p class="post-foot"><a href="/s/">&larr; All sessions</a></p>
+</article>
