@@ -1,11 +1,15 @@
 ---
 title: Sessions
 permalink: /s/
-description: Drawing sessions with a target committed by hash before I start and timestamped proofs you can check yourself.
+description: These are practice records of blind drawing sessions.
 ---
 <p class="kicker">$ ls -t ~/sessions</p>
 <h1>Sessions</h1>
-<p class="lede">Drawing sessions with a target committed by hash before I start and timestamped proofs you can check yourself.</p>
+<p class="lede">These are practice records of blind drawing sessions. I post selected sessions so the record can be checked. They are not predictions, and they are not a claim about hidden ability.</p>
+<p>A target picture is chosen at random and kept hidden. Before I start, this page gets a fingerprint of that picture and a timestamp proof for it. I then place words and notes on a blank canvas. When I lock the session, I fingerprint the locked record and timestamp that too. Only then is the target shown, next to the canvas.</p>
+<p>Each session has a TRN, a short ID that never changes, and a lasting page at <code>/s/&lt;TRN&gt;/</code>. Times are exact unless a session is marked date only.</p>
+<p>You can check the timing yourself. Download the files and the <code>.ots</code> proofs from a session page. The <a href="/s/verify/">verify page</a> computes a file’s fingerprint in your browser — nothing is uploaded — and <a href="https://opentimestamps.org/">OpenTimestamps</a> can show when that fingerprint was anchored in the Bitcoin blockchain. A timestamp proves that those exact bytes existed by a certain time. It does not prove that the drawing matches the target.</p>
+<p>Some sessions include a blind check: after the canvas is locked, I pick the real target out of four pictures. Chance alone would get that right about one time in four. A single hit or miss doesn’t mean much. These pages are sessions I chose to share, not a complete run, so they are not, by themselves, a statistical result.</p>
 {% assign sess = site.sessions | where_exp: "p", "p.unlisted != true" | sort: "start_time" | reverse %}
 {% if sess.size > 0 %}
 <ul class="sess-list">
@@ -13,15 +17,13 @@ description: Drawing sessions with a target committed by hash before I start and
   <li class="card sess">
     {% if p.revealed == true and p.canvas %}<a href="{{ p.url }}"><img src="/assets/sessions/{{ p.slug }}/{{ p.canvas }}" alt="Canvas from session {{ p.trn }}" loading="lazy"></a>{% endif %}
     <div>
-      <h3><a href="{{ p.url }}">{{ p.title | default: p.trn }}</a>{% if p.revealed != true %}<span class="badge">pending reveal</span>{% endif %}</h3>
-      <p>TRN <span class="mono">{{ p.trn }}</span> · {{ p.start_time | date: "%b %-d, %Y" }}</p>
+      <h3><a href="{{ p.url }}">{{ p.title | default: p.trn }}</a>{% if p.revealed != true %}<span class="badge">Target still hidden</span>{% endif %}</h3>
+      <p>TRN <span class="mono">{{ p.trn }}</span> · {% if p.time_display == "date" %}{{ p.start_time | date: "%b %-d, %Y" }}{% else %}{{ p.start_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% endif %}{% if p.revealed == true and p.blind_check %} · <span class="tag">1 of 4</span>{% endif %}</p>
       {% if p.tags.size > 0 %}<p>{% for t in p.tags %}<span class="tag">{{ t }}</span> {% endfor %}</p>{% endif %}
     </div>
   </li>
 {% endfor %}
 </ul>
-<p>Want to check a file yourself? <a href="/s/verify/">Verify a file</a>.</p>
 {% else %}
-<p>No sessions posted yet.</p>
-<p><a href="/s/verify/">Verify a file</a></p>
+<p>No sessions posted yet. When one goes up, it will be listed here.</p>
 {% endif %}
