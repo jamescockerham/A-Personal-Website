@@ -1,0 +1,27 @@
+---
+title: Sessions
+permalink: /s/
+description: Drawing sessions with a target committed by hash before I start and timestamped proofs you can check yourself.
+---
+<p class="kicker">$ ls -t ~/sessions</p>
+<h1>Sessions</h1>
+<p class="lede">Drawing sessions with a target committed by hash before I start and timestamped proofs you can check yourself.</p>
+{% assign sess = site.sessions | where_exp: "p", "p.unlisted != true" | sort: "start_time" | reverse %}
+{% if sess.size > 0 %}
+<ul class="sess-list">
+{% for p in sess %}
+  <li class="card sess">
+    {% if p.revealed == true and p.canvas %}<a href="{{ p.url }}"><img src="/assets/sessions/{{ p.slug }}/{{ p.canvas }}" alt="Canvas from session {{ p.trn }}" loading="lazy"></a>{% endif %}
+    <div>
+      <h3><a href="{{ p.url }}">{{ p.title | default: p.trn }}</a>{% if p.revealed != true %}<span class="badge">pending reveal</span>{% endif %}</h3>
+      <p>TRN <span class="mono">{{ p.trn }}</span> · {{ p.start_time | date: "%b %-d, %Y" }}</p>
+      {% if p.tags.size > 0 %}<p>{% for t in p.tags %}<span class="tag">{{ t }}</span> {% endfor %}</p>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+<p>Want to check a file yourself? <a href="/s/verify/">Verify a file</a>.</p>
+{% else %}
+<p>No sessions posted yet.</p>
+<p><a href="/s/verify/">Verify a file</a></p>
+{% endif %}
