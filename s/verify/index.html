@@ -1,0 +1,69 @@
+---
+title: Verify
+permalink: /s/verify/
+description: Check a file's SHA-256 fingerprint in your browser. Nothing is uploaded.
+---
+<p class="kicker"><a href="/s/">&larr; Sessions</a></p>
+<h1>Verify a file</h1>
+<p class="lede">Pick a file and this page computes its SHA-256 fingerprint right in your browser. Nothing is uploaded. Compare it with the fingerprint on the session page.</p>
+
+<div class="drop" id="drop">
+  <p>Drop a file here, or choose one:</p>
+  <input type="file" id="file" aria-label="Choose a file">
+</div>
+
+<p><label for="expected">Expected SHA-256 (optional):</label><br>
+<input type="text" id="expected" class="field" placeholder="Paste the hash from the session page" autocomplete="off" spellcheck="false"></p>
+
+<p><strong>File:</strong> <span id="fname">none chosen</span></p>
+<p><strong>SHA-256:</strong> <span class="mono" id="hash">&ndash;</span></p>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+
+<h2>Checking the timestamp proof (.ots)</h2>
+<ol>
+  <li>Download the file and its <code>.ots</code> proof from the session page. Don't edit or re-save the file; the proof only matches the exact original bytes.</li>
+  <li>Go to <a href="https://opentimestamps.org">opentimestamps.org</a>, open the <strong>Stamp &amp; Verify</strong> tab, and drop the <code>.ots</code> file and the original file together.</li>
+  <li>It shows when the file's fingerprint was anchored in the Bitcoin blockchain. If it says the proof is still pending, check again later.</li>
+</ol>
+<p class="note">The fingerprint you compute here should match the one on the session page. For the target, that fingerprint was posted before the session started. For the locked session, it was posted before the reveal. A match means the file is unchanged. To check <em>when</em> it was stamped, use the <code>.ots</code> proof at OpenTimestamps, as above.</p>
+
+<script>
+(function () {
+  var fileInput = document.getElementById('file'), drop = document.getElementById('drop');
+  var expected = document.getElementById('expected'), hashEl = document.getElementById('hash');
+  var result = document.getElementById('result'), fname = document.getElementById('fname');
+  var current = '';
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function compare() {
+    var e = expected.value.trim().toLowerCase().replace(/^sha-?256[:=\s]*/, '').replace(/\s+/g, '');
+    result.className = 'result';
+    if (!current) { result.textContent = ''; return; }
+    if (!e) { result.textContent = ''; return; }
+    if (e === current) { result.textContent = 'Match: this file has the expected fingerprint.'; result.className = 'result ok'; }
+    else { result.textContent = 'No match: this file is different from the one that was fingerprinted.'; result.className = 'result bad'; }
+  }
+  function handle(f) {
+    if (!f) return;
+    if (!window.crypto || !window.crypto.subtle) {
+      hashEl.textContent = 'Your browser does not support SHA-256 here (it needs a secure https page).'; return;
+    }
+    fname.textContent = f.name + ' (' + f.size + ' bytes)';
+    hashEl.textContent = 'computing…'; current = ''; compare();
+    var reader = new FileReader();
+    reader.onload = function () {
+      crypto.subtle.digest('SHA-256', reader.result).then(function (d) {
+        current = hex(d); hashEl.textContent = current; compare();
+      });
+    };
+    reader.onerror = function () { hashEl.textContent = 'Could not read that file.'; };
+    reader.readAsArrayBuffer(f);
+  }
+  fileInput.addEventListener('change', function () { handle(fileInput.files[0]); });
+  expected.addEventListener('input', compare);
+  ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files[0]); });
+})();
+</script>
