@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{% assign base = "/assets/sessions/" | append: page.slug | append: "/" %}
+{% assign exact = true %}{% if page.time_display == "date" %}{% assign exact = false %}{% endif %}
+{% assign vurl = page.verify_url | default: "/s/verify/" %}
+{% capture start_txt %}{% if exact %}{{ page.start_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% else %}{{ page.start_time | date: "%b %-d, %Y" }}{% endif %}{% endcapture %}
+{% capture lock_txt %}{% if exact %}{{ page.lock_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% else %}{{ page.lock_time | date: "%b %-d, %Y" }}{% endif %}{% endcapture %}
+{% capture start_date %}{{ page.start_time | date: "%b %-d, %Y" }}{% endcapture %}
+{% capture lock_date %}{{ page.lock_time | date: "%b %-d, %Y" }}{% endcapture %}
+<p class="kicker"><a href="/s/">&larr; Sessions</a></p>
+<article class="post session">
+  <h1>{{ page.title }}</h1>
+  <p class="post-meta">TRN <span class="mono">{{ page.trn }}</span>{% if page.revealed != true %}<span class="badge">Target still hidden</span>{% endif %}</p>
+  {% if page.revealed == true and page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+
+  {% if page.revealed != true %}
+  <p class="note">The target is still hidden. What you can see now is the TRN, the start time, and a fingerprint of the target, with a proof you can check. This same page will be filled in at reveal.</p>
+  {% endif %}
+
+  {% if page.revealed == true %}
+  <div class="pair">
+    {% if page.canvas %}<figure><a href="{{ base }}{{ page.canvas }}"><img src="{{ base }}{{ page.canvas }}" alt="Canvas from session {{ page.trn }}" loading="lazy"></a><figcaption>Canvas</figcaption></figure>{% endif %}
+    {% if page.target %}<figure><a href="{{ base }}{{ page.target }}"><img src="{{ base }}{{ page.target }}" alt="Target for session {{ page.trn }}" loading="lazy"></a><figcaption>Target</figcaption></figure>{% endif %}
+  </div>
+  {% endif %}
+
+  <table class="hashes">
+    <tr><th scope="row">TRN</th><td><code>{{ page.trn }}</code><span class="hint">The session ID. It never changes, and it is the page address.</span></td></tr>
+    {% if exact %}
+    <tr><th scope="row">Started</th><td>{{ start_txt }}</td></tr>
+    {% if page.revealed == true %}<tr><th scope="row">Locked</th><td>{{ lock_txt }}</td></tr>{% endif %}
+    {% else %}
+    <tr><th scope="row">Date</th><td>{% if page.revealed == true and start_date != lock_date %}{{ start_date }} – {{ lock_date }}{% else %}{{ start_date }}{% endif %}</td></tr>
+    {% endif %}
+    {% if page.tags.size > 0 %}<tr><th scope="row">Tags</th><td>{% for t in page.tags %}<span class="tag">{{ t }}</span> {% endfor %}</td></tr>{% endif %}
+    <tr><th scope="row">Target fingerprint</th><td><code>{{ page.target_sha256 }}</code><span class="hint">SHA-256 of the target file. Posted before the session started.</span></td></tr>
+    {% if page.revealed == true %}<tr><th scope="row">Session fingerprint</th><td><code>{{ page.session_sha256 }}</code><span class="hint">SHA-256 of the locked session record. Posted at lock, before reveal.</span></td></tr>{% endif %}
+    {% if page.revealed == true and page.blind_check %}
+    <tr><th scope="row">Blind check</th><td>1 of 4. After lock, I picked the target from four pictures. Chance is 1 in 4.{% if page.blind_choice %} Choice: {{ page.blind_choice }}.{% endif %}{% if page.blind_hit == true %} This was the target.{% elsif page.blind_hit == false %} This was not the target.{% endif %}</td></tr>
+    {% endif %}
+  </table>
+
+  <h2>Downloads</h2>
+  <ul class="downloads">
+  {% if page.revealed == true %}
+    {% if page.canvas %}<li><a href="{{ base }}{{ page.canvas }}" download>Canvas image ({{ page.canvas }})</a></li>{% endif %}
+    {% if page.target %}<li><a href="{{ base }}{{ page.target }}" download>Target image ({{ page.target }})</a></li>{% endif %}
+    {% if page.log %}<li><a href="{{ base }}{{ page.log }}" download>Session log ({{ page.log }})</a></li>{% endif %}
+    {% for o in page.ots %}
+      {% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}
+      {% assign is_target_proof = false %}
+      {% if page.target_ots and o == page.target_ots %}{% assign is_target_proof = true %}{% endif %}
+      {% if o contains "target" %}{% assign is_target_proof = true %}{% endif %}
+      <li><a href="{{ ourl }}" download>{% if is_target_proof %}Target proof ({{ o }}){% else %}Session proof ({{ o }}){% endif %}</a></li>
+    {% endfor %}
+  {% else %}
+    {% assign shown = false %}
+    {% if page.target_ots %}
+      {% assign o = page.target_ots %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}
+      <li><a href="{{ ourl }}" download>Target proof ({{ o }})</a></li>{% assign shown = true %}
+    {% else %}
+      {% for o in page.ots %}{% if o contains "target" %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}<li><a href="{{ ourl }}" download>Target proof ({{ o }})</a></li>{% assign shown = true %}{% endif %}{% endfor %}
+      {% if shown == false and page.ots.size > 0 %}{% assign o = page.ots | first %}{% if o contains "/" %}{% assign ourl = o %}{% else %}{% assign ourl = base | append: o %}{% endif %}<li><a href="{{ ourl }}" download>Target proof ({{ o }})</a></li>{% assign shown = true %}{% endif %}
+    {% endif %}
+    {% if shown == false %}<li>Target proof not posted yet.</li>{% endif %}
+  {% endif %}
+  </ul>
+
+  <h2>How to verify</h2>
+  <p>Download a file and its <code>.ots</code> proof from this page. Don’t edit or re-save the file; the proof only matches the original bytes. On the <a href="{{ vurl }}">verify page</a>, drop in the file and confirm its fingerprint matches the one posted here. Then go to <a href="https://opentimestamps.org/">OpenTimestamps</a>, open Stamp &amp; Verify, and drop the <code>.ots</code> proof and the original file together. It will show when that fingerprint was anchored in the Bitcoin blockchain. For the target, the fingerprint on this page was posted before the session started. A match means those exact bytes were stamped by that time. It does not mean the drawing matches the target.</p>
+
+  <p><a class="btn" href="{{ vurl }}">Verify</a></p>
+
+  {% assign notes = content | strip %}{% if page.revealed == true and notes != "" %}
+  <h2>Notes</h2>
+  {{ content }}
+  {% endif %}
+
+  <p class="post-foot"><a href="/s/">&larr; All sessions</a></p>
+</article>
