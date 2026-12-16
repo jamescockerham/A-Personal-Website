@@ -100,3 +100,7 @@ Only link pages you have opened yourself and that load (HTTP 200). Don't invent 
 **Land types.** The four land types are listed under `land_types:`. A topic shows up under each land type named in its `land:` list, and those land types appear as "Fits" tags on the topic page.
 
 The wiki content is shared under CC BY-SA 4.0. Only publish wiki content James has approved. Never include home addresses, land or lot locations, family names, work details, contact details or homelab details.
+
+**Topic page content.** Each topic's longer text (sections, cautions, sources) is the Markdown body of `_farm_wiki/<slug>.md`, below its front matter. The topic layout shows it between the intro and "From this site".
+
+**Land type pages.** Each land type has its own page at `/farms/wiki/land/<id>/`, made from `_farm_wiki/land/<id>.md` with `layout: farm_wiki_land` and `land: <id>` (the land type id in `_data/farm_wiki.yml`). The hub's land cards link to these pages.
