@@ -16,8 +16,6 @@
       <ul>
         <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
         <li><a href="/b/"{% if page.url contains "/b/" %} aria-current="page"{% endif %}>Updates</a></li>
-        <li><a href="/s/"{% if in_sessions == "/s/" %} aria-current="page"{% endif %}>Sessions</a></li>
-        <li><a href="/projects/"{% if page.url contains "/projects/" %} aria-current="page"{% endif %}>Projects</a></li>
         <li><a href="/farms/"{% if page.url == "/farms/" %} aria-current="page"{% endif %}>Farms</a></li>
         <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
       </ul>
