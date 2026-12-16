@@ -39,8 +39,6 @@ defaults:
       type: farm_wiki
     values:
       layout: farm_wiki
-# Telegram username without the @ (e.g. telegram: someuser). Leave empty to hide the link.
-telegram: jamescockerham
 collections:
   blog:
     output: true
@@ -57,6 +55,3 @@ collections:
   farm_wiki:
     output: true
     permalink: /farms/wiki/:path/
-# Full profile URLs. Leave empty to hide the link.
-rumble_url: https://rumble.com/user/JamesCockerham
-robinhood_url: https://robinhood.com/social/profiles/jamesocockerham
