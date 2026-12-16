@@ -4,6 +4,7 @@ slug: fresh-site-design
 date: 2026-10-12 23:31:00 -0400
 summary: "The site got a new design: a cleaner layout, a new menu, and light and dark colors that follow your device."
 unlisted: false
+project: site
 ---
 
 Late on Oct 12, 2026, this site got a fresh design. The old pages were Markdown files with a menu of Projects, About, Now and Contact, and a button to switch between light and dark mode.

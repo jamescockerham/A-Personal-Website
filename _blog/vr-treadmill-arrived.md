@@ -4,6 +4,7 @@ slug: vr-treadmill-arrived
 date: 2026-06-09 16:41:00 -0400
 summary: "The KAT VR treadmill, its Nexus box and the sensor shoes arrived, and I started connecting them to my Quest 3 and laptop."
 unlisted: false
+project: builds
 ---
 
 On the afternoon of June 9, 2026, my VR treadmill arrived. "Have received the treadmill, the Nexus and shoes," I wrote that day. It's a KAT VR treadmill, the kind you walk on in place to move around in VR, with sensor shoes that track your steps and a Nexus box that connects it.

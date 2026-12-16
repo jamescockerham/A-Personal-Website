@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<p class="kicker"><a href="/projects/">&larr; {{ page.kicker }}</a></p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+
+<ul class="grid two">
+{% for c in page.projects %}
+  <li class="card">
+    <span class="tag soon">{{ c.status }}</span>
+    <h3>{{ c.title }}</h3>
+    <p class="small">{{ c.name_note }}</p>
+    <p>{{ c.text }}</p>
+    <p><strong>License:</strong> {{ c.license }}</p>
+  </li>
+{% endfor %}
+</ul>
+
+<div class="band wiki-license">
+  <p style="margin:0">{{ page.band | markdownify | remove: "<p>" | remove: "</p>" | replace: '<a href="https://creativecommons.org/licenses/by-sa/4.0/">', '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">' }}</p>
+</div>
+
+{{ content }}
+{% include join-builds.html %}

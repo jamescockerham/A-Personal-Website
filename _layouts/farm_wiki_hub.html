@@ -1,43 +1,44 @@
 ---
 layout: default
 ---
-{% assign w = site.data.farm_wiki %}
-{% assign topics = w.topics | sort: "order" %}
+{% assign w_topics = site.farm_wiki | where_exp: "d", "d.intro" %}
+{% assign w_lands = site.farm_wiki | where_exp: "d", "d.short" | sort: "order" %}
+{% assign topics = w_topics | sort: "order" %}
 <p class="kicker"><a href="/farms/">&larr; Cockerh.am Farms</a></p>
-<p class="kicker">Farm projects wiki · free and open</p>
-<h1>Farm projects wiki</h1>
-<p class="lede">A free, open collection of farm projects worth sharing, from a pot on a balcony to terraces and pond chains on a hillside. Anyone may use, share and build on it.</p>
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
 
-<p>Each topic gathers our own guides and recipes together with hand-picked links to places that share practical knowledge freely, such as Sepp Holzer's Krameterhof, Permies, Appropedia and Permapeople. Start with a topic, or start with the land you have.</p>
+<p>{{ page.intro }}</p>
 
 <div class="note wiki-safety">
-  <p style="margin:0"><strong>Before you dig or build on land:</strong> ask NRCS or your county <a href="https://eec.ky.gov/Natural-Resources/Conservation/Pages/Conservation-Districts.aspx">conservation district</a> for a free site visit first. Check for <a href="https://www.uky.edu/KGS/karst/karst_sinkhole.php">karst sinkholes</a>, which can drain ponds, and remember that much of Kentucky is <a href="https://kygs.uky.edu/research/landslides/">landslide-prone</a>. Larger dams need a <a href="https://eec.ky.gov/Environmental-Protection/Water/FloodDrought/Pages/DamSafety.aspx">state permit</a>, and work in a stream floodplain needs approval too. Call <a href="https://kentucky811.org/process/">Kentucky 811</a> at least 2 full working days before digging.</p>
+  <p style="margin:0">{{ page.safety | markdownify | remove: "<p>" | remove: "</p>" }}</p>
 </div>
 
-<h2 id="topics">Browse by topic</h2>
+<h2 id="topics">{{ page.topics_heading }}</h2>
 <ul class="grid">
 {% for t in topics %}
   <li class="card"><span class="tag">Topic</span><h3><a href="/farms/wiki/{{ t.slug }}/">{{ t.title }}</a></h3><p>{{ t.summary }}</p>
-    <ul class="land-tags" aria-label="Fits">{% for lid in t.land %}{% for lt in w.land_types %}{% if lt.id == lid %}<li>{{ lt.short }}</li>{% endif %}{% endfor %}{% endfor %}</ul>
+    <ul class="land-tags" aria-label="Fits">{% for lid in t.land %}{% for lt in w_lands %}{% if lt.land == lid %}<li>{{ lt.short }}</li>{% endif %}{% endfor %}{% endfor %}</ul>
   </li>
 {% endfor %}
 </ul>
 
-<h2 id="land">Start with the land you have</h2>
-<p>Not everyone has the same space. Pick the one closest to yours to see the topics that fit.</p>
+<h2 id="land">{{ page.land_heading }}</h2>
+<p>{{ page.land_intro }}</p>
 <div class="land-grid">
-{% for lt in w.land_types %}
-  <section class="card land-card" id="land-{{ lt.id }}">
-    <h3><a href="/farms/wiki/land/{{ lt.id }}/">{{ lt.name }}</a></h3>
+{% for lt in w_lands %}
+  <section class="card land-card" id="land-{{ lt.land }}">
+    <h3><a href="/farms/wiki/land/{{ lt.land }}/">{{ lt.title }}</a></h3>
     <p>{{ lt.blurb }}</p>
     <ul class="land-topics">
-    {% for t in topics %}{% if t.land contains lt.id %}<li><a href="/farms/wiki/{{ t.slug }}/">{{ t.title }}</a></li>{% endif %}{% endfor %}
+    {% for t in topics %}{% if t.land contains lt.land %}<li><a href="/farms/wiki/{{ t.slug }}/">{{ t.title }}</a></li>{% endif %}{% endfor %}
     </ul>
   </section>
 {% endfor %}
 </div>
 
-<h2 id="landowners">For landowners and developers</h2>
+<h2 id="landowners">{{ page.landowners_heading }}</h2>
 <ul class="grid two">
   <li class="card"><span class="tag soon">Land &amp; property</span><h3><a href="/farms/wiki/landowners-developers/">For landowners and developers</a></h3><p>How property owners and developers can make room for food growing, water catchment and shared growing space.</p></li>
 </ul>

@@ -1,7 +1,49 @@
 ---
-topic: plants-guilds
-title: "Plants & guilds"
-description: "Perennials, Appalachian natives and forest gardening, from a balcony pot to a hillside."
+slug: plants-guilds
+title: Plants & guilds
+order: 4
+summary: Perennials, Appalachian natives and forest gardening, from a balcony pot to a hillside.
+land:
+- apartment
+- city-lot
+- acreage
+- hillside
+intro: Perennials come back year after year, so they can save work over time. A guild is a group of plants grown together so they support each other, and a forest garden stacks plants in layers, much like a natural woodland. Kentucky's Appalachian region has native food plants such as pawpaw, ramps and serviceberry. Many herbs and greens also grow well in pots on a balcony or windowsill.
+site_pages:
+- title: Dried Ramp Powder
+  url: /farms/recipes/dried-ramp-powder/
+  kind: Recipe
+  note: A way to keep the flavor of ramps.
+- title: An Appalachian hillside, Sepp Holzer style
+  url: /farms/guides/appalachian-hillside-holzer-style/
+  kind: Guide
+  note: Diversity as a principle on Holzer's farm.
+links:
+- title: Forest gardens
+  source: Appropedia
+  url: https://www.appropedia.org/Forest_gardening
+  note: Growing food in layers, like a woodland.
+- title: Guilds
+  source: Appropedia
+  url: https://www.appropedia.org/Guilds
+  note: Planting groups of plants that help each other.
+- title: Make a food forest
+  source: Permies
+  url: https://permies.com/wiki/139886/food-forest-PEP-BB-gardening
+  note: A Permies badge project for starting a food forest.
+- title: Pawpaw (Asimina triloba)
+  source: Permapeople
+  url: https://permapeople.org/plants/asimina-triloba-pawpaw
+  note: Growing notes for the pawpaw, a native fruit tree.
+- title: Allium tricoccum (ramps)
+  source: Permapeople
+  url: https://permapeople.org/plants/allium-tricoccum
+  note: Growing notes for ramps.
+- title: Downy serviceberry (Amelanchier arborea)
+  source: Permapeople
+  url: https://permapeople.org/plants/amelanchier-arborea-downy-serviceberry
+  note: Growing notes for the downy serviceberry.
+description: Perennials, Appalachian natives and forest gardening, from a balcony pot to a hillside.
 ---
 
 ## Diversity, the Holzer way

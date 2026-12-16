@@ -1,0 +1,16 @@
+{% comment %}Lists updates whose front matter project: matches include.project. include.limit optional. include.heading optional.{% endcomment %}
+{% assign sec = site.data.sections[include.project] %}
+{% assign rel = site.blog | where: "project", include.project | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+{% assign lim = include.limit | default: 100 %}
+{% if rel.size > 0 %}
+<section class="related" aria-label="Related updates">
+  <h2>{{ include.heading | default: "Related updates" }}</h2>
+  <p class="small">From the updates, newest first.</p>
+  <ul class="rel-list">
+  {% for p in rel limit: lim %}
+    <li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time> <a href="{{ p.url }}">{{ p.title }}</a></li>
+  {% endfor %}
+  </ul>
+  {% if rel.size > lim %}<p><a href="/b/#{{ include.project }}">See all {{ rel.size }} in Updates &rarr;</a></p>{% endif %}
+</section>
+{% endif %}

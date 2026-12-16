@@ -4,6 +4,7 @@ slug: plant-research-library
 date: 2026-12-15 09:28:00 -0500
 summary: "Open plant data from PFAF and Permapeople, plus Kentucky growing guides, went into one searchable plant library."
 unlisted: false
+project: farms
 ---
 
 To decide what to grow, it helps to have good plant information in one place. On Dec 15, my searchable plant research library grew a lot, thanks to open plant data.

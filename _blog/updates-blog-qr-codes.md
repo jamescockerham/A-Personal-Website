@@ -4,6 +4,7 @@ slug: updates-blog-qr-codes
 date: 2026-10-23 05:19:00 -0400
 summary: "The blog at /b/ launched, and every post got its own printable QR code page."
 unlisted: false
+project: site
 ---
 
 Early on Oct 23, 2026, this blog started. A new section at /b/ listed posts newest first, each with its date, title and a short summary. It began with a test post, which was removed later that morning.

@@ -4,6 +4,9 @@ land: city-lot
 title: "City lot or backyard"
 description: "Raised beds, rain catchment, compost and small water projects for a city lot or backyard."
 permalink: /farms/wiki/land/city-lot/
+short: City lot or backyard
+blurb: Raised beds, rain catchment, small ponds and compost.
+order: 2
 ---
 
 A yard or small lot gives room for beds, a compost pile and ways to catch rain. It can be a home garden or a shared neighborhood space.

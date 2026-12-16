@@ -1,0 +1,25 @@
+builds:
+  name: Builds & projects
+  url: /projects/
+  chapter: "Chapter 1 · Builds & projects"
+  line: "Set something up, get it wrong, and fix it."
+psi:
+  name: Psi practice
+  url: /projects/psi/
+  chapter: "Chapter 2 · Psi practice"
+  line: "Make your call first, and only then find out the answer."
+farms:
+  name: Farm notes
+  url: /farms/
+  chapter: "Chapter 3 · Farm notes"
+  line: "Ideas being tested, and which ones rest on rules or research."
+site:
+  name: This site
+  url: /b/
+  chapter: "This site"
+  line: "How this site itself has changed."
+trips:
+  name: Folding-bike trips
+  url: /b/dahon-bike-trips/
+  chapter: "Trips"
+  line: "Older folding-bike trip guides."

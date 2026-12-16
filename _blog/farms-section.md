@@ -4,6 +4,7 @@ slug: farms-section
 date: 2026-12-15 22:24:00 -0500
 summary: "The site now has a Farms section about Cockerh.am Farms, with a hillside guide and a few pantry recipes."
 unlisted: false
+project: farms
 ---
 
 On the evening of Dec 15, this site got a [Farms](/farms/) section. I manage Cockerh.am Farms, a small family farm-pantry project in Kentucky. It's about growing food and turning it into pantry goods that keep, like dried peppers, dried herbs, mushrooms and nuts.

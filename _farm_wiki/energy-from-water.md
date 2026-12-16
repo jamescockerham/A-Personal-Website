@@ -1,7 +1,39 @@
 ---
-topic: energy-from-water
-title: "Energy from water flow"
-description: "Small ways to use moving water, such as micro-hydro turbines and ram pumps."
+slug: energy-from-water
+title: Energy from water flow
+order: 2
+summary: Small ways to use moving water, such as micro-hydro turbines and ram pumps.
+land:
+- acreage
+- hillside
+intro: Water running downhill carries energy. A micro-hydro system sends water through a pipe to a small turbine that makes electricity. A ram pump uses falling water to push some of that water uphill, with no electricity at all. Both need a steady flow and a drop, so they fit best where there is a spring, a stream or ponds at different heights.
+site_pages:
+- title: An Appalachian hillside, Sepp Holzer style
+  url: /farms/guides/appalachian-hillside-holzer-style/
+  kind: Guide
+  note: See "Energy from water moving downhill", with a small worked example.
+links:
+- title: Microhydro
+  source: Appropedia
+  url: https://www.appropedia.org/Microhydro
+  note: An overview of small hydro power.
+- title: Hydraulic ram pumps
+  source: Appropedia
+  url: https://www.appropedia.org/Hydraulic_ram_pumps
+  note: How ram pumps work and how they are built.
+- title: Hydraulic Ram Pumps
+  source: NC State Extension
+  url: https://content.ces.ncsu.edu/hydraulic-ram-pumps
+  note: What a ram pump needs, such as a steady flow and at least 3 feet of fall.
+- title: Make a ram pump
+  source: Permies
+  url: https://permies.com/wiki/144193/pep-plumbing-hot-water/ram-pump-plumbing-straw-ram
+  note: A Permies badge project for building a ram pump.
+- title: Serious Microhydro, by Scott L. Davis
+  source: Permies
+  url: https://permies.com/wiki/22831/Microhydro-Scott-Davis
+  note: A book page in the Permies forums.
+description: Small ways to use moving water, such as micro-hydro turbines and ram pumps.
 ---
 
 ## Three simple ideas

@@ -1,7 +1,44 @@
 ---
-topic: water-ponds
-title: "Water & ponds"
-description: "Catching rain and holding water on the land, from a rain barrel to a chain of ponds."
+slug: water-ponds
+title: Water & ponds
+order: 1
+summary: Catching rain and holding water on the land, from a rain barrel to a chain of ponds.
+land:
+- city-lot
+- acreage
+- hillside
+intro: 'Water is the starting point for many farm projects. The idea is simple: catch rain where it falls, slow it down, and keep it on the land as long as possible. That can be as small as a rain barrel under a downspout, or as big as a chain of ponds stepping down a slope, the way Sepp Holzer describes on his Austrian farm.'
+site_pages:
+- title: An Appalachian hillside, Sepp Holzer style
+  url: /farms/guides/appalachian-hillside-holzer-style/
+  kind: Guide
+  note: A chain of ponds stepping down a slope, with a sketch.
+links:
+- title: Diversity as a principle
+  source: Krameterhof
+  url: https://krameterhof.at/en/krameterhof-farm/diversity-as-a-principle/
+  note: Holzer's farm describes its ponds, wetlands and water gardens, linked in cascades.
+- title: Krameterhof farm
+  source: Krameterhof
+  url: https://krameterhof.at/en/krameterhof-farm/
+  note: Holzer's own description of his steep mountain farm in Austria.
+- title: Sepp Holzer Permaculture
+  source: Appropedia
+  url: https://www.appropedia.org/Sepp_Holzer_Permaculture
+  note: An overview of Holzer's style of permaculture.
+- title: Rainwater harvesting
+  source: Appropedia
+  url: https://www.appropedia.org/Rainwater_harvesting
+  note: Ways to collect and store rainwater.
+- title: Building Natural Ponds, by Robert Pavlis
+  source: Permies
+  url: https://permies.com/wiki/65009/Building-Natural-Ponds-Robert-Pavlis
+  note: A book page in the Permies ponds forum.
+- title: Ponds and Reservoirs (Engineering Field Handbook, Ch. 11)
+  source: USDA NRCS
+  url: https://directives.nrcs.usda.gov/sites/default/files2/1720531759/Chapter%2011%20-%20Ponds%20and%20Reservoirs.pdf
+  note: The NRCS handbook chapter on planning ponds (PDF).
+description: Catching rain and holding water on the land, from a rain barrel to a chain of ponds.
 ---
 
 ## Start small
@@ -37,7 +74,8 @@ Kentucky gets plenty of rain, but its ground is not like an alpine slope. Before
 - **Small acreage:** rain catchment first; a pond only after a site visit and the checks above.
 - **Hillside or rural land:** a pond chain is a later idea. Plan for the biggest storms, stable banks and real spillways, and get local advice first.
 
-<p class="note">This page is general information, not engineering or legal advice. Anyone planning a pond should get local, professional advice first.</p>
+This page is general information, not engineering or legal advice. Anyone planning a pond should get local, professional advice first.
+{: .note}
 
 ## Sources
 

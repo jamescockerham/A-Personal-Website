@@ -4,6 +4,7 @@ slug: trying-linux-ai-laptop
 date: 2026-05-14 04:12:00 -0400
 summary: "A fresh Bazzite Linux install on my laptop, and setting up AMD's Strix Halo toolboxes for running local AI models."
 unlisted: false
+project: builds
 ---
 
 On May 14, 2026, I did a fresh install of Bazzite, a Linux distribution, on my laptop, and started setting it up for local AI with AMD's Strix Halo toolboxes. The toolboxes are ready-made containers for running AI models on this chip.

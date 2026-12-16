@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+
+<section class="start-here" id="start-here">
+  <h2>{{ page.start_heading }}</h2>
+  <p>{{ page.start_intro }}</p>
+  <ol class="chapters">
+{% for c in page.chapters %}
+    <li class="card chapter">
+      <span class="tag">{{ c.tag }}</span>
+      <h3><a href="{{ c.url }}">{{ c.title }}</a></h3>
+      <p class="chapter-line">{{ c.line }}</p>
+      <p>{{ c.text }}</p>
+      <p class="door-line">{% for l in c.links %}{% unless forloop.first %} · {% endunless %}<a href="{{ l.url }}">{{ l.label }}{% if l.arrow %} &rarr;{% endif %}</a>{% endfor %}</p>
+    </li>
+{% endfor %}
+  </ol>
+</section>
+
+<h2>{{ page.latest_heading }}</h2>
+<p class="small">{{ page.latest_intro }}</p>
+{% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+<ul class="grid">
+{% for p in posts limit:3 %}
+  {% assign sec = site.data.sections[p.project] %}
+  <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}{% if sec %} · {{ sec.name }}{% endif %}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 24 }}</p></li>
+{% endfor %}
+</ul>
+<p><a href="/b/">{{ page.latest_link }} &rarr;</a></p>
+
+<section class="door join">
+  <h2>{{ page.join_heading }}</h2>
+  <ul class="join-list">
+{% for j in page.join_items %}
+    <li><strong>{{ j.label }}:</strong> {{ j.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+{% endfor %}
+  </ul>
+</section>

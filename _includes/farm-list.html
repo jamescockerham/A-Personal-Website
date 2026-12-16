@@ -1,0 +1,16 @@
+{% comment %}Lists farm guides (include.kind == "Guide", newest first) or recipes (A to Z).{% endcomment %}
+{% if include.kind == "Guide" %}
+{% assign items = site.farms | where: "kind", "Guide" | sort: "date" | reverse %}
+<ul class="grid">
+{% for g in items %}
+  <li class="card"><span class="tag soon">Guide</span><h3><a href="{{ g.url }}">{{ g.title }}</a></h3><p>{{ g.summary }}</p></li>
+{% endfor %}
+</ul>
+{% else %}
+{% assign items = site.farms | where: "kind", "Recipe" | sort: "title" %}
+<ul class="grid">
+{% for rcp in items %}
+  <li class="card"><span class="tag">Recipe</span><h3><a href="{{ rcp.url }}">{{ rcp.title }}</a></h3><p>{{ rcp.summary }}</p></li>
+{% endfor %}
+</ul>
+{% endif %}

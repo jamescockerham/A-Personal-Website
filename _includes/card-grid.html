@@ -1,0 +1,5 @@
+<ul class="grid{% if include.columns == 'two' %} two{% endif %}">
+{% for c in include.cards %}
+  <li class="card"><span class="tag{% if c.soon %} soon{% endif %}">{{ c.tag }}</span><h3><a href="{{ c.url }}">{{ c.title }}</a></h3><p>{{ c.text }}</p></li>
+{% endfor %}
+</ul>

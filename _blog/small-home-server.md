@@ -4,6 +4,7 @@ slug: small-home-server
 date: 2026-08-20 12:00:00 -0400
 summary: "A small two-bay home server with mirrored drives, as a place for self-hosted apps next to my AI laptop."
 unlisted: false
+project: builds
 ---
 
 In August 2026 I added a small home server to my setup: a two-bay server with mirrored drives, meant as a place for self-hosted apps next to my AI laptop.

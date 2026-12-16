@@ -1,7 +1,46 @@
 ---
-topic: food-preserving
-title: "Food preserving"
-description: "Turning a harvest into pantry food that keeps, by drying, smoking and grinding."
+slug: food-preserving
+title: Food preserving
+order: 5
+summary: Turning a harvest into pantry food that keeps, by drying, smoking and grinding.
+land:
+- apartment
+- city-lot
+- acreage
+- hillside
+intro: 'Preserving turns a short harvest into food that lasts. Drying is one of the simplest methods, and it works in a kitchen with a dehydrator or an oven, so it suits an apartment as well as a farm. The recipes on this site show a few pantry ideas being tested: smoked chipotles, dried ramp powder and mushroom broth powder.'
+site_pages:
+- title: Smoked Homegrown Chipotles
+  url: /farms/recipes/smoked-chipotles/
+  kind: Recipe
+- title: Dried Ramp Powder
+  url: /farms/recipes/dried-ramp-powder/
+  kind: Recipe
+- title: Mushroom Broth Powder
+  url: /farms/recipes/mushroom-broth-powder/
+  kind: Recipe
+links:
+- title: Drying Food at Home
+  source: University of Kentucky Cooperative Extension
+  url: https://publications.mgcafe.uky.edu/fcs3-501
+  note: A Kentucky Extension publication on drying food safely at home.
+- title: National Center for Home Food Preservation
+  source: University of Georgia
+  url: https://nchfp.uga.edu/
+  note: Research-based home food preservation guides.
+- title: Food preservation and storage
+  source: Appropedia
+  url: https://www.appropedia.org/Food_preservation
+  note: An overview of ways to preserve and store food.
+- title: Solar dehydrator
+  source: Appropedia
+  url: https://www.appropedia.org/Solar_dehydrator
+  note: Drying food with the sun.
+- title: Preserving Food Without Freezing or Canning
+  source: Permies
+  url: https://permies.com/wiki/173521/Preserving-Food-Freezing-Canning-Gardeners
+  note: A book page in the Permies forums.
+description: Turning a harvest into pantry food that keeps, by drying, smoking and grinding.
 ---
 
 ## Simple ways to preserve

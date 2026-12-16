@@ -4,6 +4,9 @@ land: apartment
 title: "City apartment or balcony"
 description: "Growing and preserving food in a city apartment or on a balcony, with containers, sprouting and drying."
 permalink: /farms/wiki/land/apartment/
+short: Apartment or balcony
+blurb: Containers, a windowsill, sprouting and food preserving, with little or no outdoor space.
+order: 1
 ---
 
 A balcony, patio or sunny windowsill is enough to start. The goal is fresh herbs and greens close at hand, plus a few ways to keep a harvest.

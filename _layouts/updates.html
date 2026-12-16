@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+
+{% assign groups = "builds,psi,farms,site,trips" | split: "," %}
+<p class="jump">Jump to: {% for g in groups %}{% assign sec = site.data.sections[g] %}<a href="#{{ g }}">{{ sec.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+
+{% for g in groups %}
+{% assign sec = site.data.sections[g] %}
+{% assign rel = site.blog | where: "project", g | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+{% if rel.size > 0 %}
+<section class="upd-group" id="{{ g }}">
+  <h2>{{ sec.chapter }}</h2>
+  <p class="small">{{ sec.line }}{% if g == "builds" or g == "psi" or g == "farms" %} <a href="{{ sec.url }}">Go to {{ sec.name }} &rarr;</a>{% endif %}</p>
+  <ul class="grid">
+  {% for p in rel %}
+    <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 30 }}</p></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endfor %}
+
+{% assign other = site.blog | where_exp: "p", "p.unlisted != true" | where_exp: "p", "p.project == nil" %}
+{% if other.size > 0 %}
+<section class="upd-group"><h2>Other updates</h2><ul class="grid">{% for p in other %}<li class="card"><h3><a href="{{ p.url }}">{{ p.title }}</a></h3></li>{% endfor %}</ul></section>
+{% endif %}

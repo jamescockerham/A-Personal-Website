@@ -4,6 +4,7 @@ slug: cachyos-hal0
 date: 2026-08-22 23:54:00 -0400
 summary: "I installed CachyOS Linux for the first time, together with the hal0 local AI server, to tune and test models."
 unlisted: false
+project: builds
 ---
 
 Late on Aug 22, 2026, I installed CachyOS, a Linux distribution, on my AI laptop for the first time, along with hal0, a local AI server. "I've just installed for the first time, along with hal0," I wrote that night.

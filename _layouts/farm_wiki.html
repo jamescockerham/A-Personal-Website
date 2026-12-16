@@ -1,25 +1,24 @@
 ---
 layout: default
 ---
-{% assign w = site.data.farm_wiki %}
-{% assign t = nil %}
-{% for x in w.topics %}{% if x.slug == page.topic %}{% assign t = x %}{% endif %}{% endfor %}
+{% assign w_topics = site.farm_wiki | where_exp: "d", "d.intro" %}
+{% assign w_lands = site.farm_wiki | where_exp: "d", "d.short" | sort: "order" %}
 <p class="kicker"><a href="/farms/wiki/">&larr; Farm projects wiki</a></p>
 <article class="post farm-item wiki-topic wiki-body">
   <p class="post-meta"><span class="tag">Wiki topic</span></p>
-  <h1>{{ t.title }}</h1>
-  <p class="lede">{{ t.summary }}</p>
-  <p class="fits"><span class="small">Fits:</span> {% for lid in t.land %}{% for lt in w.land_types %}{% if lt.id == lid %}<a class="lt" href="/farms/wiki/#land-{{ lt.id }}">{{ lt.short }}</a> {% endif %}{% endfor %}{% endfor %}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lede">{{ page.summary }}</p>
+  <p class="fits"><span class="small">Fits:</span> {% for lid in page.land %}{% for lt in w_lands %}{% if lt.land == lid %}<a class="lt" href="/farms/wiki/#land-{{ lt.land }}">{{ lt.short }}</a> {% endif %}{% endfor %}{% endfor %}</p>
 
 
-  <p>{{ t.intro }}</p>
+  <p>{{ page.intro }}</p>
 
   {{ content }}
 
-  {% if t.site_pages and t.site_pages.size > 0 %}
+  {% if page.site_pages and page.site_pages.size > 0 %}
   <h2>From this site</h2>
   <ul>
-  {% for p in t.site_pages %}
+  {% for p in page.site_pages %}
     <li><a href="{{ p.url }}">{{ p.title }}</a>{% if p.kind %} <span class="small">({{ p.kind }})</span>{% endif %}{% if p.note %} – {{ p.note }}{% endif %}</li>
   {% endfor %}
   </ul>
@@ -27,20 +26,20 @@ layout: default
 
   <h2>Worth a look</h2>
   <ul class="worth">
-  {% for l in t.links %}
+  {% for l in page.links %}
     <li><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a> <span class="small">– {{ l.source }}</span>{% if l.note %}<br><span class="small">{{ l.note }}</span>{% endif %}</li>
   {% endfor %}
   </ul>
-  {% if t.slug == "plants-guilds" %}<p class="small">Plant data from <a href="https://permapeople.org/">Permapeople.org</a>, licensed CC BY-SA 4.0.</p>{% endif %}
+  {% if page.slug == "plants-guilds" %}<p class="small">Plant data from <a href="https://permapeople.org/">Permapeople.org</a>, licensed CC BY-SA 4.0.</p>{% endif %}
 
   <h2>Land that fits</h2>
   <ul class="land-tags topic-nav">
-  {% for lid in t.land %}{% for lt in w.land_types %}{% if lt.id == lid %}<li><a href="/farms/wiki/land/{{ lt.id }}/">{{ lt.name }}</a></li>{% endif %}{% endfor %}{% endfor %}
+  {% for lid in page.land %}{% for lt in w_lands %}{% if lt.land == lid %}<li><a href="/farms/wiki/land/{{ lt.land }}/">{{ lt.title }}</a></li>{% endif %}{% endfor %}{% endfor %}
   </ul>
 
   <h2>Other topics</h2>
   <ul class="land-tags topic-nav">
-  {% assign topics = w.topics | sort: "order" %}{% for o in topics %}{% unless o.slug == t.slug %}<li><a href="/farms/wiki/{{ o.slug }}/">{{ o.title }}</a></li>{% endunless %}{% endfor %}
+  {% assign topics = w_topics | sort: "order" %}{% for o in topics %}{% unless o.slug == page.slug %}<li><a href="/farms/wiki/{{ o.slug }}/">{{ o.title }}</a></li>{% endunless %}{% endfor %}
   </ul>
 
   <p class="small wiki-license">This wiki is free and open. Unless noted otherwise, its content is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Linked sites belong to their owners and keep their own terms.</p>

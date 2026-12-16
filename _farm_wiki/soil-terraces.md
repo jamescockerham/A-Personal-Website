@@ -1,7 +1,44 @@
 ---
-topic: soil-terraces
-title: "Soil & terraces"
-description: "Building soil and holding it in place with hugelkultur beds, swales and terraces."
+slug: soil-terraces
+title: Soil & terraces
+order: 3
+summary: Building soil and holding it in place with hugelkultur beds, swales and terraces.
+land:
+- city-lot
+- acreage
+- hillside
+intro: Healthy soil holds water and feeds plants. Hugelkultur beds are raised beds built over buried wood, which breaks down slowly over time. Swales are shallow ditches that catch runoff and let it soak in. On steep ground, terraces make flat steps across the slope, which slows water and helps keep soil from washing away.
+site_pages:
+- title: An Appalachian hillside, Sepp Holzer style
+  url: /farms/guides/appalachian-hillside-holzer-style/
+  kind: Guide
+  note: Terraces on contour and mound beds on the terrace edges.
+links:
+- title: Huegelkultur
+  source: Appropedia
+  url: https://www.appropedia.org/Hugelkultur
+  note: What hugelkultur is and how the beds are built.
+- title: Swales
+  source: Appropedia
+  url: https://www.appropedia.org/Swales
+  note: How swales carry and soak up rainwater.
+- title: Hugelkultur resources wiki
+  source: Permies
+  url: https://permies.com/wiki/272570/Hugelkultur-resources-WIKI
+  note: A collection of hugelkultur resources from the Permies forums.
+- title: Sepp Holzer Style Spring Terrace
+  source: Permies
+  url: https://permies.com/wiki/177668/Sepp-Holzer-Style-Spring-Terrace
+  note: A Holzer-style terrace project from the Permies forums.
+- title: Diversity as a principle
+  source: Krameterhof
+  url: https://krameterhof.at/en/krameterhof-farm/diversity-as-a-principle/
+  note: Holzer's farm describes its terraces and hugelbed crops.
+- title: Conservation Districts
+  source: Kentucky Energy and Environment Cabinet
+  url: https://eec.ky.gov/Natural-Resources/Conservation/Pages/Conservation-Districts.aspx
+  note: Local districts in Kentucky that help landowners with soil erosion and water quality.
+description: Building soil and holding it in place with hugelkultur beds, swales and terraces.
 ---
 
 ## Holzer's terraces and mound beds

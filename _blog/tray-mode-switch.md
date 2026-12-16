@@ -4,6 +4,7 @@ slug: tray-mode-switch
 date: 2026-12-01 06:26:00 -0500
 summary: "A small menu by the clock switches my Windows desktop between modes, and it works with or without Rainmeter."
 unlisted: false
+project: builds
 ---
 
 I use my laptop for very different things: everyday work, tinkering, playing and VR. Each of those works best with its own setup, so I have desktop "modes", sometimes called activities, such as Home, Lab, Play, Server and Sessions. On Dec 1 I got a small tray icon, the kind that sits by the clock, to switch between them.
