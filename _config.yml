@@ -1,5 +1,5 @@
 title: James Cockerham
-description: James Cockerham, Lexington, Kentucky. Growing food, planning Cockerh.am Farms, weekly updates, and a practice log of blind drawing sessions you can check yourself.
+description: James Cockerham, Lexington, Kentucky. Updates on what I'm working on, a practice log of blind drawing sessions you can check yourself, and Cockerh.am Farms, the family project I manage.
 url: https://james.cockerh.am
 plugins:
   - jekyll-seo-tag
@@ -29,6 +29,11 @@ defaults:
     values:
       layout: session
       description: A drawing session with a target committed by hash and timestamped proofs.
+  - scope:
+      path: ""
+      type: farms
+    values:
+      layout: farm
 # Telegram username without the @ (e.g. telegram: someuser). Leave empty to hide the link.
 telegram: jamescockerham
 collections:
@@ -41,6 +46,9 @@ collections:
   sessions:
     output: true
     permalink: /s/:slug/
+  farms:
+    output: true
+    permalink: /farms/:path/
 # Full profile URLs. Leave empty to hide the link.
 rumble_url: https://rumble.com/user/JamesCockerham
 robinhood_url: https://robinhood.com/social/profiles/jamesocockerham

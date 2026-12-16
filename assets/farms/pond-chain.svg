@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="pc-title pc-desc" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title id="pc-title">A chain of terraced ponds stepping down a hillside</title>
+  <desc id="pc-desc">Cross-section of a slope. A spring feeds the top pond. Each pond overflows into the next one below. Raised beds sit on the terrace edges. A micro-hydro turbine sits on the pipe between the middle and lower ponds, and a ram pump at the bottom sends water back up to a tank near the top.</desc>
+  <rect width="900" height="520" fill="#fbf8f1"/>
+  <path d="M0 70 L190 70 L250 150 L300 150 L330 220 L520 220 L560 300 L620 300 L660 390 L900 390 L900 520 L0 520 Z" fill="#c9b48f"/>
+  <path d="M0 70 L190 70 L250 150 L300 150 L330 220 L520 220 L560 300 L620 300 L660 390 L900 390" fill="none" stroke="#7a6244" stroke-width="3"/>
+  <path d="M60 70 L70 128 Q125 142 180 126 L192 70 Z" fill="#6fa8c9"/>
+  <path d="M345 220 L353 276 Q425 290 505 274 L520 220 Z" fill="#6fa8c9"/>
+  <path d="M680 390 L690 446 Q785 460 880 444 L895 390 Z" fill="#6fa8c9"/>
+  <g font-size="17" font-weight="600" fill="#ffffff">
+    <text x="126" y="108" text-anchor="middle">Pond 1</text>
+    <text x="432" y="258" text-anchor="middle">Pond 2</text>
+    <text x="790" y="428" text-anchor="middle">Pond 3</text>
+  </g>
+  <path d="M8 58 q14 -12 28 0 t28 0" fill="none" stroke="#3d6f8c" stroke-width="4"/>
+  <text x="8" y="40" font-size="16" fill="#3d6f8c">Spring or runoff</text>
+  <g fill="none" stroke="#3d6f8c" stroke-width="5" stroke-linecap="round">
+    <path d="M192 84 C240 90 270 130 300 146"/>
+    <path d="M300 150 C312 175 320 195 340 214"/>
+    <path d="M520 232 C545 240 560 270 590 296"/>
+    <path d="M620 300 C632 330 640 360 672 384"/>
+  </g>
+  <g fill="#3d6f8c"><path d="M334 206 l12 4 -8 10 z"/><path d="M664 376 l12 4 -8 10 z"/></g>
+  <g font-size="15" fill="#1f4e68" font-style="italic">
+    <text x="262" y="90" text-anchor="middle">overflow</text>
+    <text x="590" y="226" text-anchor="middle">overflow</text>
+  </g>
+  <g>
+    <ellipse cx="276" cy="142" rx="22" ry="9" fill="#5b7f3a"/>
+    <ellipse cx="560" cy="292" rx="24" ry="9" fill="#5b7f3a"/>
+    <g stroke="#3f5f27" stroke-width="2"><path d="M270 136v-10 M282 136v-12 M556 286v-11 M566 286v-9"/></g>
+  </g>
+  <text x="236" y="196" font-size="15" fill="#2b2620">raised beds on</text>
+  <text x="236" y="214" font-size="15" fill="#2b2620">terrace edges</text>
+  <!-- penstock + turbine -->
+  <path d="M505 262 L560 262 L612 318" fill="none" stroke="#5b4636" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="612" cy="326" r="15" fill="#a0522d" stroke="#5b4636" stroke-width="3"/>
+  <g stroke="#fbf8f1" stroke-width="2"><path d="M612 314v24 M600 326h24 M604 318l16 16 M620 318l-16 16"/></g>
+  <!-- delivery pipe: ram pump -> right edge -> along top -> tank -->
+  <path d="M717 458 L717 480 L860 480 L860 50 L420 50 L420 70" fill="none" stroke="#a0522d" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M420 62 l-6 -10 h12 z" fill="#a0522d"/>
+  <text x="640" y="42" font-size="14" fill="#a0522d" text-anchor="middle">water lifted back uphill (delivery pipe)</text>
+  <rect x="372" y="70" width="48" height="30" rx="4" fill="#d9c3a5" stroke="#5b4636" stroke-width="3"/>
+  <text x="396" y="90" font-size="13" text-anchor="middle" fill="#2b2620">Tank</text>
+  <!-- ram pump -->
+  <rect x="700" y="452" width="34" height="26" rx="4" fill="#a0522d" stroke="#5b4636" stroke-width="3"/>
+  <path d="M690 470 L700 466" stroke="#5b4636" stroke-width="5"/>
+  <!-- labels with leader lines -->
+  <g font-size="16" font-weight="600" fill="#5b4636">
+    <text x="470" y="372">Micro-hydro turbine</text>
+    <text x="470" y="392" font-size="14" font-weight="400">on the drop between ponds</text>
+    <text x="470" y="440">Ram pump</text>
+    <text x="470" y="460" font-size="14" font-weight="400">(no electricity)</text>
+  </g>
+  <g stroke="#5b4636" stroke-width="1.5" fill="none">
+    <path d="M598 366 L612 340"/>
+    <path d="M556 446 L698 464"/>
+  </g>
+  <text x="20" y="505" font-size="14" fill="#6b6254">Sketch of an idea, not a plan or a drawing to build from.</text>
+</svg>

@@ -1,41 +1,40 @@
 ---
 title: Cockerh.am Farms
 permalink: /farms/
-description: Cockerh.am Farms is James Cockerham's planned small farm pantry in Kentucky. Dried, shelf-stable foods made from what he grows. Not open yet.
+description: James Cockerham manages Cockerh.am Farms, a small family farm-pantry project in Kentucky. Nothing is for sale yet. Recipes and guides worth sharing.
 ---
-<p class="kicker">Planned · not open yet</p>
+<p class="kicker">Family project · not open yet</p>
 <h1>Cockerh.am Farms</h1>
-<p class="lede">A small farm pantry I'm planning: dried, shelf-stable foods made from what I grow myself in Kentucky. It isn't open yet, and nothing is for sale.</p>
+<p class="lede">I manage Cockerh.am Farms, a small family farm-pantry project in Kentucky. Nothing is for sale yet.</p>
 
-<h2>The idea</h2>
-<p>Grow food in a few small places, turn the best of it into pantry goods that keep, and share it. I aim to grow organically. Nothing here is certified organic, and I won't use that word on a label unless it is.</p>
+<p>Cockerh.am Farms is about growing food and turning it into pantry goods that keep, like dried peppers, dried herbs, mushrooms and nuts. Its own page is coming to cockerh.am/Farms. Until then, this section is a short note about it.</p>
 
-<h2>Where it grows</h2>
+<h2>Pantry ideas being tested</h2>
+<p>These are ideas, not products. Each one still needs a good harvest, a tested recipe and a check against Kentucky's rules before it could be offered.</p>
+<ul class="pantry">
+  <li>Smoked chipotles</li><li>Dried peppers</li><li>Dried herbs</li><li>Mushroom powders</li><li>Black walnuts</li><li>Blackberry jam</li>
+</ul>
+<p class="small">The aim is to grow organically. Nothing here is certified organic.</p>
+
+<h2 id="recipes-guides">Recipes &amp; Guides</h2>
+<p>Farm recipes and guides worth a share.</p>
+
+<h3 class="rg-head">Guides</h3>
 <ul class="grid">
-  <li class="card"><span class="num">1</span><h3>Containers at home</h3><p>Herbs and peppers in pots. A good place to test varieties before planting them bigger.</p></li>
-  <li class="card"><span class="num">2</span><h3>A city lot</h3><p>Beds for crops that need more room, like peppers, garlic and herbs.</p></li>
-  <li class="card"><span class="num">3</span><h3>Family land</h3><p>Black walnut trees, wild blackberries and elderberries, and space for long-term planting.</p></li>
+{% assign guides = site.farms | where: "kind", "Guide" | sort: "date" | reverse %}
+{% for g in guides %}
+  <li class="card"><span class="tag soon">Guide</span><h3><a href="{{ g.url }}">{{ g.title }}</a></h3><p>{{ g.summary }}</p></li>
+{% endfor %}
 </ul>
 
-<h2>Pantry ideas I'm testing</h2>
-<p>These are ideas, not products. Each one still needs a good harvest, a tested recipe and a check against Kentucky's rules before it could be offered.</p>
-<ul class="grid four">
-  <li class="card"><span class="tag soon">idea</span><h3>Peppers</h3><p>Smoked chipotles, dried jalapeño rings, bell pepper flakes.</p></li>
-  <li class="card"><span class="tag soon">idea</span><h3>Herbs and seeds</h3><p>Dried rosemary and dill, whole coriander seed, garlic powder.</p></li>
-  <li class="card"><span class="tag soon">idea</span><h3>Mushrooms</h3><p>Dried shiitake and wine cap, and a mushroom broth powder.</p></li>
-  <li class="card"><span class="tag soon">idea</span><h3>From the trees and brambles</h3><p>Black walnuts, dried blackberries, blackberry jam, dried elderflowers for tea.</p></li>
+<h3 class="rg-head">Recipes</h3>
+<ul class="grid">
+{% assign recipes = site.farms | where: "kind", "Recipe" | sort: "title" %}
+{% for rcp in recipes %}
+  <li class="card"><span class="tag">Recipe</span><h3><a href="{{ rcp.url }}">{{ rcp.title }}</a></h3><p>{{ rcp.summary }}</p></li>
+{% endfor %}
 </ul>
 
 <div class="band">
-  <h2>How it's coming together</h2>
-  <ol class="steps">
-    <li><strong>Grow and keep notes.</strong> See what does well in each spot.</li>
-    <li><strong>Test recipes.</strong> Dry, smoke and preserve small batches at home.</li>
-    <li><strong>Check the rules.</strong> Kentucky has rules for home-made food and labels. I'll follow them before anything is offered.</li>
-    <li><strong>Open a small pantry.</strong> When it's ready, details will be posted here. There's no ordering or payment on this site yet.</li>
-  </ol>
+  <p style="margin:0">There's no ordering or payment, and nothing is for sale. When there's news, it will show up in the <a href="/b/">updates</a>.</p>
 </div>
-
-<h2>Follow along</h2>
-<p>Short weekly updates on what I'm working on, the farm included.</p>
-<p><a class="btn primary" href="/b/">Read the updates</a></p>
