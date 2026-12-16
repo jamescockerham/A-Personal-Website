@@ -2,10 +2,32 @@
 layout: default
 ---
 {% assign key = page.slug %}
+{% assign sec = site.data.sections[page.project] %}
 <p class="kicker"><a href="/b/">&larr; Updates</a></p>
 <article class="post">
   <h1>{{ page.title }}</h1>
-  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if sec %} · <a class="chapter-tag" href="{{ sec.url }}">{{ sec.chapter }}</a>{% endif %}</p>
   {{ content }}
+  {% if sec and page.project != "trips" %}
+  <aside class="door part-of">
+    <p style="margin:0"><strong>Part of {{ sec.name }}.</strong> {{ sec.line }} <a href="{{ sec.url }}">Go to {{ sec.name }} &rarr;</a></p>
+  </aside>
+  {% elsif page.project == "trips" %}
+  <aside class="door part-of">
+    <p style="margin:0"><strong>An older trip guide.</strong> <a href="/b/">See all updates &rarr;</a></p>
+  </aside>
+  {% endif %}
+  {% if sec %}
+  {% assign sib = site.blog | where: "project", page.project | where_exp: "p", "p.unlisted != true" | sort: "date" %}
+  {% assign prevp = nil %}{% assign nextp = nil %}{% assign found = false %}
+  {% for s in sib %}{% if found and nextp == nil %}{% assign nextp = s %}{% endif %}{% if s.slug == page.slug %}{% assign found = true %}{% else %}{% unless found %}{% assign prevp = s %}{% endunless %}{% endif %}{% endfor %}
+  {% if prevp or nextp %}
+  <nav class="prevnext" aria-label="More in this chapter">
+    {% if prevp %}<p><span class="small">Earlier in {{ sec.name }}:</span> <a href="{{ prevp.url }}">{{ prevp.title }}</a></p>{% endif %}
+    {% if nextp %}<p><span class="small">Next in {{ sec.name }}:</span> <a href="{{ nextp.url }}">{{ nextp.title }}</a></p>{% endif %}
+  </nav>
+  {% endif %}
+  {% endif %}
   <p class="post-foot"><a href="/b/">&larr; All updates</a> · <a href="/b/{{ key }}/qr/">QR code</a></p>
 </article>
+{% include comments-placeholder.html %}

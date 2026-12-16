@@ -1,16 +1,32 @@
 ---
 title: Updates
 permalink: /b/
-description: Weekly updates from James Cockerham on what he's working on in public, plus older trip guides.
+description: Updates from James Cockerham on what he's working on in public, grouped by builds, psi practice and farm notes, plus older trip guides.
 ---
 <p class="kicker">Updates</p>
-<h1>What I'm working on</h1>
-<p class="lede">A short update each week on my public projects, including Sessions, Locus and Cockerh.am Farms, which I manage. Older trip guides are here too.</p>
-{% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
-<ul class="grid">
-{% for p in posts %}
-  <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 30 }}</p></li>
-{% else %}
-  <li class="card"><p>No updates yet.</p></li>
+<h1>Progress on the work</h1>
+<p class="lede">Each update is a step of progress on one part of the site: trying something, checking it, and writing down what happened. Older trip guides are here too.</p>
+
+{% assign groups = "builds,psi,farms,site,trips" | split: "," %}
+<p class="jump">Jump to: {% for g in groups %}{% assign sec = site.data.sections[g] %}<a href="#{{ g }}">{{ sec.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+
+{% for g in groups %}
+{% assign sec = site.data.sections[g] %}
+{% assign rel = site.blog | where: "project", g | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+{% if rel.size > 0 %}
+<section class="upd-group" id="{{ g }}">
+  <h2>{{ sec.chapter }}</h2>
+  <p class="small">{{ sec.line }}{% if g == "builds" or g == "psi" or g == "farms" %} <a href="{{ sec.url }}">Go to {{ sec.name }} &rarr;</a>{% endif %}</p>
+  <ul class="grid">
+  {% for p in rel %}
+    <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 30 }}</p></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endfor %}
-</ul>
+
+{% assign other = site.blog | where_exp: "p", "p.unlisted != true" | where_exp: "p", "p.project == nil" %}
+{% if other.size > 0 %}
+<section class="upd-group"><h2>Other updates</h2><ul class="grid">{% for p in other %}<li class="card"><h3><a href="{{ p.url }}">{{ p.title }}</a></h3></li>{% endfor %}</ul></section>
+{% endif %}

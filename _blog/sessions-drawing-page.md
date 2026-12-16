@@ -4,6 +4,7 @@ slug: sessions-drawing-page
 date: 2026-12-05 17:55:00 -0500
 summary: "A new Sessions section records blind drawing practice, with fingerprints and timestamp proofs anyone can check."
 unlisted: false
+project: psi
 ---
 
 On Dec 5 this site got a new section: [Sessions](/s/). It's a practice log of blind drawing sessions.

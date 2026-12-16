@@ -4,6 +4,7 @@ slug: fallout-4-props-local-ai
 date: 2026-12-07 01:22:00 -0500
 summary: "Four wasteland-style prop concepts were made with a local image model, and two of them became 3D models."
 unlisted: false
+project: builds
 ---
 
 Early on Dec 7, I tried a small pipeline for making game props with AI that runs on my own hardware: first a picture of the prop, then a 3D model made from that picture. The theme was Fallout 4 style props. No game or mod files were touched.

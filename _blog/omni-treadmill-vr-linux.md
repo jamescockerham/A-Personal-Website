@@ -4,6 +4,7 @@ slug: omni-treadmill-vr-linux
 date: 2026-11-30 14:36:00 -0500
 summary: "WiVRn and the open-source katwalk-linux driver got my Quest headset and omni treadmill set up on Linux."
 unlisted: false
+project: builds
 ---
 
 I have an omni treadmill for VR, the kind you walk on in place. On Windows it uses KAT's own software. On Nov 30 I set up my laptop's Linux side (CachyOS) to use it with my Quest headset instead.

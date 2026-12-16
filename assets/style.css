@@ -91,3 +91,29 @@ main.wrap{padding-top:2.5rem;padding-bottom:3.5rem}
 .wiki-body th{background:var(--panel)}
 .wiki-body h2{margin-top:1.8rem}
 .wiki-safety{margin:1.4rem 0}
+
+/* Redesign preview: coherence + engagement (Dec 2026) */
+.start-here>p{max-width:44rem}
+.chapters{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.chapter-line{font-family:var(--serif);font-style:italic;color:var(--text)!important}
+.door-line{margin-top:.6rem!important}
+.chapter-tag{color:var(--accent2);text-decoration:none;font-weight:600}
+.door{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;margin:1.8rem 0}
+.door h2{margin-top:0;font-size:1.2rem}
+.door.part-of{background:var(--leaf-soft)}
+.join-list{padding-left:1.2rem;margin:.4rem 0 0}.join-list li{margin:.3rem 0}
+.placeholder{border-style:dashed}
+.preview-label{display:inline-block;font:600 .75rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);border:1px dashed var(--accent2);border-radius:99px;padding:.05rem .6rem;margin:0 0 .5rem}
+.ph-form label{display:block;margin:.6rem 0;font-weight:600}
+.ph-form input,.ph-form textarea{display:block;width:100%;max-width:36rem;margin-top:.25rem;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted)}
+.ph-form button[disabled]{opacity:.6;cursor:not-allowed}
+.related{margin-top:2.2rem}
+.rel-list{list-style:none;padding:0;margin:.4rem 0}
+.rel-list li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+.rel-list time{display:inline-block;min-width:7.5rem;color:var(--muted);font-size:.9rem}
+.prevnext{margin:1rem 0}.prevnext p{margin:.2rem 0}
+.jump{font-size:.95rem}
+.upd-group h2{margin-top:2.2rem}
+.follow-title{font-weight:700;color:var(--text);margin-bottom:.2rem!important}
+.follow-links a{margin:0 .1rem}
+.substack-box{background:var(--leaf-soft)}

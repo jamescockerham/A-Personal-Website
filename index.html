@@ -1,31 +1,55 @@
 ---
 title: Home
-description: James Cockerham, Lexington, Kentucky. Updates on what I'm working on, a practice log of blind drawing sessions you can check yourself, and the projects I build and manage.
+description: James Cockerham, Lexington, Kentucky. Builds and projects, psi practice and farm notes, tied together by one habit, trying things and checking them, with an open record of the work.
 ---
 <p class="kicker">Lexington, Kentucky</p>
 <h1>James Cockerham</h1>
-<p class="lede">Based in Lexington, Kentucky. I teach myself by building, breaking and rebuilding, and I keep an open record of the work.</p>
-<p>I've been hands-on with PCs since I got my first one at 13. I'm comfortable with hardware, and I learn the software that interests me by building it. I also manage Cockerh.am Farms, a small family farm-pantry project.</p>
-<p><a class="btn primary" href="/b/">Read the updates</a><a class="btn" href="/about/">About me</a><a class="btn" href="/s/">Sessions</a></p>
+<p class="lede">Try it yourself, then check it honestly.</p>
 
-<h2>What I'm working on</h2>
-<ul class="grid two">
-  <li class="card"><span class="tag">updates</span><h3><a href="/b/">Updates</a></h3><p>Short notes on my public projects, plus older folding-bike trip guides.</p></li>
-  <li class="card"><span class="tag">practice log</span><h3><a href="/s/">Sessions</a></h3><p>Blind drawing sessions with a hidden target, then a reveal and proofs you can check.</p></li>
-  <li class="card"><span class="tag">web app</span><h3><a href="/locus/">Locus</a></h3><p>“Compiled Map”, a web app I'm building and improving.</p></li>
-  <li class="card"><span class="tag">family project</span><h3><a href="/farms/">Cockerh.am Farms</a></h3><p>A small family farm-pantry project in Kentucky. I manage it. Its own page is coming to cockerh.am/Farms.</p></li>
-</ul>
+<section class="start-here" id="start-here">
+  <h2>Start here</h2>
+  <p>This site is an open record of that habit across three areas. I set something up, test it, and write down what happened, hits and misses alike. Each area is a chapter, with its own kind of test.</p>
+  <ol class="chapters">
+    <li class="card chapter">
+      <span class="tag">Chapter 1</span>
+      <h3><a href="/projects/">Builds &amp; projects</a></h3>
+      <p class="chapter-line">The test: set something up, get it wrong, and fix it.</p>
+      <p>Local AI, Linux, VR, desktop tools and open-source plans, learned by trying them myself.</p>
+      <p class="door-line"><a href="/projects/">See the builds &rarr;</a></p>
+    </li>
+    <li class="card chapter">
+      <span class="tag">Chapter 2</span>
+      <h3><a href="/projects/psi/">Psi practice</a></h3>
+      <p class="chapter-line">The test: make your call first, and only then find out the answer.</p>
+      <p>Practice and self-testing with blind targets, with an honest score checked against chance.</p>
+      <p class="door-line"><a href="/projects/psi/truth-falsehood-training/">Try the guide &rarr;</a> · <a href="/projects/psi/">Psi practice</a></p>
+    </li>
+    <li class="card chapter">
+      <span class="tag">Chapter 3</span>
+      <h3><a href="/farms/">Farm notes</a></h3>
+      <p class="chapter-line">The test: which ideas hold up, and which rest on rules or research.</p>
+      <p>Cockerh.am Farms, the family project I manage, and a free farm projects wiki worth sharing.</p>
+      <p class="door-line"><a href="/farms/wiki/">Browse the farm wiki &rarr;</a> · <a href="/farms/">Farms</a></p>
+    </li>
+  </ol>
+</section>
 
 <h2>Latest updates</h2>
+<p class="small">Each update is a step of progress on one of the chapters.</p>
 {% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
 <ul class="grid">
 {% for p in posts limit:3 %}
-  <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 24 }}</p></li>
-{% else %}
-  <li class="card"><p>No updates yet.</p></li>
+  {% assign sec = site.data.sections[p.project] %}
+  <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}{% if sec %} · {{ sec.name }}{% endif %}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 24 }}</p></li>
 {% endfor %}
 </ul>
 <p><a href="/b/">All updates &rarr;</a></p>
 
-<h2>How I work</h2>
-<p>I decide what my projects should do, and a team of AI assistants helps me keep track of the details. It lets one person run a surprisingly capable little setup, and I learn something every time.</p>
+<section class="door join">
+  <h2>Join in</h2>
+  <ul class="join-list">
+    <li><strong>Try it:</strong> work through the <a href="/projects/psi/truth-falsehood-training/">truth vs. falsehood guide</a>.</li>
+    <li><strong>Check it:</strong> follow a build in the <a href="/b/#builds">updates</a>, or <a href="/s/verify/">check a session's proofs</a>.</li>
+    <li><strong>Tell me:</strong> share your score on the guide, or <a href="/say-hi/">say hi</a> with a question.</li>
+  </ul>
+</section>

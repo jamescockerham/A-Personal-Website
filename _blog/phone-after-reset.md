@@ -4,6 +4,7 @@ slug: phone-after-reset
 date: 2026-11-10 23:51:00 -0500
 summary: "After a factory reset, a late-night check found my apps back, including a few open-source ones I rely on."
 unlisted: false
+project: builds
 ---
 
 On Nov 10 my phone was factory reset. A factory reset wipes the phone back to how it came out of the box, so everything has to go back on.

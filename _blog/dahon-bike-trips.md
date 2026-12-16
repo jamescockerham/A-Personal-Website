@@ -4,6 +4,7 @@ slug: dahon-bike-trips
 date: 2026-10-23
 summary: "Car-free and drive-and-camp trips with a folding bike: paved trails, cheap camping, water nearby."
 unlisted: false
+project: trips
 ---
 
 > Prices are typical prices as of Oct 2026, check before booking. Drive times are map estimates from central Lexington, KY. Gas math: 20 mpg at $3.97/gal.

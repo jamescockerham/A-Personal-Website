@@ -4,6 +4,7 @@ slug: launching-james-cockerh-am
 date: 2025-11-17 21:12:00 -0500
 summary: "My personal site went up on GitHub Pages under my own domain, written in Markdown and synced from Obsidian."
 unlisted: false
+project: site
 ---
 
 This is where this site began. On the evening of Nov 17, 2025, the first commit landed in the site's repository on GitHub: a short README that said "Personal Site". A few minutes later came the CNAME file that points my own domain, james.cockerh.am, at the site, and a README update that welcomed visitors to "my little corner of the internet".

@@ -4,6 +4,7 @@ slug: vulkan-vs-rocm
 date: 2026-11-30 14:24:00 -0500
 summary: "On the same laptop and the same models, Vulkan was faster than ROCm in every speed test."
 unlisted: false
+project: builds
 ---
 
 I run AI models locally on my laptop, a Ryzen AI Max machine running the Linux distribution CachyOS. There are two ways for the AI software to use its graphics chip: **Vulkan** and **ROCm**. On Nov 30 I compared them, and I also compared two local AI servers, Lemonade and hal0, on the same models.

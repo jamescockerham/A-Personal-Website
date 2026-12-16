@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }} · Updates</title>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/b/"/>
+  <id>{{ site.url }}/b/</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>James Cockerham</name></author>
+  {% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+  {% for p in posts %}
+  <entry>
+    <title>{{ p.title | xml_escape }}</title>
+    <link href="{{ site.url }}{{ p.url }}"/>
+    <id>{{ site.url }}{{ p.url }}</id>
+    <updated>{{ p.date | date_to_xmlschema }}</updated>
+    <summary>{{ p.summary | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

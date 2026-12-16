@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   {% seo %}
-  <link rel="stylesheet" href="/assets/style.css?v=20261216wikicontent">
+  <link rel="stylesheet" href="/assets/style.css?v=20261216redesign">
 </head>
 <body>
   {% assign in_sessions = page.url | slice: 0, 3 %}
@@ -15,11 +15,11 @@
       <a href="/" class="logo">James Cockerham</a>
       <ul>
         <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/projects/"{% if page.url == "/projects/" or page.url == "/projects/open-source/" %} aria-current="page"{% endif %}>Builds</a></li>
+        <li><a href="/projects/psi/"{% if page.url contains "/projects/psi/" or in_sessions == "/s/" %} aria-current="page"{% endif %}>Psi practice</a></li>
+        <li><a href="/farms/"{% if page.url contains "/farms/" %} aria-current="page"{% endif %}>Farms</a></li>
         <li><a href="/b/"{% if page.url contains "/b/" %} aria-current="page"{% endif %}>Updates</a></li>
-        <li><a href="/s/"{% if in_sessions == "/s/" %} aria-current="page"{% endif %}>Sessions</a></li>
-        <li><a href="/projects/"{% if page.url contains "/projects/" %} aria-current="page"{% endif %}>Projects</a></li>
-        <li><a href="/farms/"{% if page.url == "/farms/" %} aria-current="page"{% endif %}>Farms</a></li>
-        <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/about/"{% if page.url == "/about/" or page.url == "/say-hi/" %} aria-current="page"{% endif %}>About</a></li>
       </ul>
     </nav>
   </header>
@@ -28,8 +28,9 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <p class="follow-title">Follow along</p>
+      <p class="follow-links"><a href="https://substack.com/@krviewer">Substack</a> · <a href="https://github.com/jamescockerham">GitHub</a> · <a href="/feed.xml">Updates feed</a> · <a href="/say-hi/">Say hi</a></p>
       <p>James Cockerham · Lexington, Kentucky</p>
-      <p><a href="https://substack.com/@krviewer">Substack</a></p>
     </div>
   </footer>
 </body>

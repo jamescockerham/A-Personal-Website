@@ -1,0 +1,20 @@
+---
+title: Say hi
+permalink: /say-hi/
+description: Send James Cockerham a question or tell him what you tried.
+---
+<p class="kicker">Say hi</p>
+<h1>Say hi</h1>
+<p class="lede">Have a question, or tried a build, the guide or a farm idea? I'd like to hear how it went.</p>
+
+<section class="door placeholder" aria-label="Contact form (preview placeholder)">
+  <p class="preview-label">Preview placeholder · not working yet</p>
+  <form class="ph-form" onsubmit="return false" aria-disabled="true">
+    <label>Your name <span class="small">(optional)</span><input type="text" name="name" disabled></label>
+    <label>What would you like to tell me?<textarea name="message" rows="5" disabled></textarea></label>
+    <p><button class="btn" type="button" disabled>Send (not open yet)</button></p>
+  </form>
+  <p class="small">When it opens, messages will go to a separate public inbox. No email address is shown on this site.</p>
+</section>
+
+<p>Until then, the best way to reach me is on Telegram{% if site.telegram %}: <a href="https://t.me/{{ site.telegram }}">t.me/{{ site.telegram }}</a>{% endif %}.</p>

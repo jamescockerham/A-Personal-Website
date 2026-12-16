@@ -4,6 +4,7 @@ slug: notebook-pages-searchable
 date: 2026-12-12 06:47:00 -0500
 summary: "After a one-page test, a local AI model read 788 scanned handwritten notebook pages into text I can search."
 unlisted: false
+project: builds
 ---
 
 I keep a lot of handwritten notebooks. They're full of ideas, but handwriting on paper is hard to search. So I tried using a local AI model, Qwen, running on my own laptop, to read the scanned pages and turn them into text.

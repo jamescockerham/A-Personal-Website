@@ -4,6 +4,7 @@ slug: home-ai-lab-new-laptop
 date: 2026-04-13 02:34:00 -0400
 summary: "New to local AI, I installed AMD's AI software bundle on my Ryzen AI Max laptop and worked through the first errors."
 unlisted: false
+project: builds
 ---
 
 In April 2026 I started learning to run AI models on my own computer. My laptop is an ASUS ROG Flow Z13 with AMD's Ryzen AI Max chip, which has a lot of shared memory, and that makes it a good fit for running bigger models locally.

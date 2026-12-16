@@ -4,6 +4,7 @@ slug: antennapod-daily-playlists
 date: 2026-12-12 21:14:00 -0500
 summary: "Seven custom feeds, one for each day of the week, play episodes in the order I chose in the open-source app AntennaPod."
 unlisted: false
+project: builds
 ---
 
 I like to listen to podcasts in a set order, with a different lineup for each day of the week. The trouble is that podcast playlists in Amazon Music can't play episodes in a custom order. So I built my own daily playlists instead.

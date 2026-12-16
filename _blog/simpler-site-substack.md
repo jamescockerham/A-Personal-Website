@@ -4,6 +4,7 @@ slug: simpler-site-substack
 date: 2026-11-07 17:45:00 -0500
 summary: "The site was cut back to Home, About and Blog, and the footer now links to my Substack."
 unlisted: false
+project: site
 ---
 
 This site got simpler today. Before, the menu had pages like Homelab, Projects and Journal, and the footer linked to GitHub and X. Now the menu is just [Home](/), [About](/about/) and [Blog](/b/), and the footer has one link: my [Substack](https://substack.com/@krviewer).
