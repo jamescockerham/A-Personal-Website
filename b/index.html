@@ -1,11 +1,11 @@
 ---
 title: Updates
 permalink: /b/
-description: Weekly updates from James Cockerham on what he's working on in public, plus older trip guides.
+description: Updates from James Cockerham on current projects, plus older trip guides.
 ---
 <p class="kicker">Updates</p>
 <h1>What I'm working on</h1>
-<p class="lede">A short update each week on my public projects, including Locus and Cockerh.am Farms, which I manage. Older trip guides are here too.</p>
+<p class="lede">Updates on current projects, including Locus and Cockerh.am Farms, which I manage. Older trip guides are here too.</p>
 {% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
 <ul class="grid">
 {% for p in posts %}
