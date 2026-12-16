@@ -1,0 +1,277 @@
+# Farm projects wiki (/farms/wiki/). See README "Farm projects wiki" for how to add entries.
+# Every outbound URL here was checked to return HTTP 200 on 2026-12-15.
+
+land_types:
+  - id: apartment
+    name: City apartment or balcony
+    short: Apartment or balcony
+    blurb: Containers, a windowsill, sprouting and food preserving, with little or no outdoor space.
+  - id: city-lot
+    name: City lot or backyard
+    short: City lot or backyard
+    blurb: Raised beds, rain catchment, small ponds and compost.
+  - id: acreage
+    name: Small acreage
+    short: Small acreage
+    blurb: Room for bigger beds, orchards, ponds and small builds.
+  - id: hillside
+    name: Hillside or rural land
+    short: Hillside or rural land
+    blurb: Holzer-style terraces, pond chains and micro-hydro.
+
+topics:
+  - slug: water-ponds
+    title: Water & ponds
+    order: 1
+    summary: Catching rain and holding water on the land, from a rain barrel to a chain of ponds.
+    land: [city-lot, acreage, hillside]
+    intro: >-
+      Water is the starting point for many farm projects. The idea is simple: catch rain where it falls, slow it down, and keep it on the land as long as possible. That can be as small as a rain barrel under a downspout, or as big as a chain of ponds stepping down a slope, the way Sepp Holzer describes on his Austrian farm.
+    site_pages:
+      - title: "An Appalachian hillside, Sepp Holzer style"
+        url: /farms/guides/appalachian-hillside-holzer-style/
+        kind: Guide
+        note: A chain of ponds stepping down a slope, with a sketch.
+    links:
+      - title: Diversity as a principle
+        source: Krameterhof
+        url: https://krameterhof.at/en/krameterhof-farm/diversity-as-a-principle/
+        note: Holzer's farm describes its ponds, wetlands and water gardens, linked in cascades.
+      - title: Krameterhof farm
+        source: Krameterhof
+        url: https://krameterhof.at/en/krameterhof-farm/
+        note: Holzer's own description of his steep mountain farm in Austria.
+      - title: Sepp Holzer Permaculture
+        source: Appropedia
+        url: https://www.appropedia.org/Sepp_Holzer_Permaculture
+        note: An overview of Holzer's style of permaculture.
+      - title: Rainwater harvesting
+        source: Appropedia
+        url: https://www.appropedia.org/Rainwater_harvesting
+        note: Ways to collect and store rainwater.
+      - title: Building Natural Ponds, by Robert Pavlis
+        source: Permies
+        url: https://permies.com/wiki/65009/Building-Natural-Ponds-Robert-Pavlis
+        note: A book page in the Permies ponds forum.
+      - title: Ponds and Reservoirs (Engineering Field Handbook, Ch. 11)
+        source: USDA NRCS
+        url: https://directives.nrcs.usda.gov/sites/default/files2/1720531759/Chapter%2011%20-%20Ponds%20and%20Reservoirs.pdf
+        note: The NRCS handbook chapter on planning ponds (PDF).
+
+  - slug: energy-from-water
+    title: Energy from water flow
+    order: 2
+    summary: Small ways to use moving water, such as micro-hydro turbines and ram pumps.
+    land: [acreage, hillside]
+    intro: >-
+      Water running downhill carries energy. A micro-hydro system sends water through a pipe to a small turbine that makes electricity. A ram pump uses falling water to push some of that water uphill, with no electricity at all. Both need a steady flow and a drop, so they fit best where there is a spring, a stream or ponds at different heights.
+    site_pages:
+      - title: "An Appalachian hillside, Sepp Holzer style"
+        url: /farms/guides/appalachian-hillside-holzer-style/
+        kind: Guide
+        note: See "Energy from water moving downhill", with a small worked example.
+    links:
+      - title: Microhydro
+        source: Appropedia
+        url: https://www.appropedia.org/Microhydro
+        note: An overview of small hydro power.
+      - title: Hydraulic ram pumps
+        source: Appropedia
+        url: https://www.appropedia.org/Hydraulic_ram_pumps
+        note: How ram pumps work and how they are built.
+      - title: Hydraulic Ram Pumps
+        source: NC State Extension
+        url: https://content.ces.ncsu.edu/hydraulic-ram-pumps
+        note: What a ram pump needs, such as a steady flow and at least 3 feet of fall.
+      - title: Make a ram pump
+        source: Permies
+        url: https://permies.com/wiki/144193/pep-plumbing-hot-water/ram-pump-plumbing-straw-ram
+        note: A Permies badge project for building a ram pump.
+      - title: Serious Microhydro, by Scott L. Davis
+        source: Permies
+        url: https://permies.com/wiki/22831/Microhydro-Scott-Davis
+        note: A book page in the Permies forums.
+
+  - slug: soil-terraces
+    title: Soil & terraces
+    order: 3
+    summary: Building soil and holding it in place with hugelkultur beds, swales and terraces.
+    land: [city-lot, acreage, hillside]
+    intro: >-
+      Healthy soil holds water and feeds plants. Hugelkultur beds are raised beds built over buried wood, which breaks down slowly over time. Swales are shallow ditches that catch runoff and let it soak in. On steep ground, terraces make flat steps across the slope, which slows water and helps keep soil from washing away.
+    site_pages:
+      - title: "An Appalachian hillside, Sepp Holzer style"
+        url: /farms/guides/appalachian-hillside-holzer-style/
+        kind: Guide
+        note: Terraces on contour and mound beds on the terrace edges.
+    links:
+      - title: Huegelkultur
+        source: Appropedia
+        url: https://www.appropedia.org/Hugelkultur
+        note: What hugelkultur is and how the beds are built.
+      - title: Swales
+        source: Appropedia
+        url: https://www.appropedia.org/Swales
+        note: How swales carry and soak up rainwater.
+      - title: Hugelkultur resources wiki
+        source: Permies
+        url: https://permies.com/wiki/272570/Hugelkultur-resources-WIKI
+        note: A collection of hugelkultur resources from the Permies forums.
+      - title: Sepp Holzer Style Spring Terrace
+        source: Permies
+        url: https://permies.com/wiki/177668/Sepp-Holzer-Style-Spring-Terrace
+        note: A Holzer-style terrace project from the Permies forums.
+      - title: Diversity as a principle
+        source: Krameterhof
+        url: https://krameterhof.at/en/krameterhof-farm/diversity-as-a-principle/
+        note: Holzer's farm describes its terraces and hugelbed crops.
+      - title: Conservation Districts
+        source: Kentucky Energy and Environment Cabinet
+        url: https://eec.ky.gov/Natural-Resources/Conservation/Pages/Conservation-Districts.aspx
+        note: Local districts in Kentucky that help landowners with soil erosion and water quality.
+
+  - slug: plants-guilds
+    title: Plants & guilds
+    order: 4
+    summary: Perennials, Appalachian natives and forest gardening, from a balcony pot to a hillside.
+    land: [apartment, city-lot, acreage, hillside]
+    intro: >-
+      Perennials come back year after year, so they can save work over time. A guild is a group of plants grown together so they support each other, and a forest garden stacks plants in layers, much like a natural woodland. Kentucky's Appalachian region has native food plants such as pawpaw, ramps and serviceberry. Many herbs and greens also grow well in pots on a balcony or windowsill.
+    site_pages:
+      - title: Dried Ramp Powder
+        url: /farms/recipes/dried-ramp-powder/
+        kind: Recipe
+        note: A way to keep the flavor of ramps.
+      - title: "An Appalachian hillside, Sepp Holzer style"
+        url: /farms/guides/appalachian-hillside-holzer-style/
+        kind: Guide
+        note: Diversity as a principle on Holzer's farm.
+    links:
+      - title: Forest gardens
+        source: Appropedia
+        url: https://www.appropedia.org/Forest_gardening
+        note: Growing food in layers, like a woodland.
+      - title: Guilds
+        source: Appropedia
+        url: https://www.appropedia.org/Guilds
+        note: Planting groups of plants that help each other.
+      - title: Make a food forest
+        source: Permies
+        url: https://permies.com/wiki/139886/food-forest-PEP-BB-gardening
+        note: A Permies badge project for starting a food forest.
+      - title: Pawpaw (Asimina triloba)
+        source: Permapeople
+        url: https://permapeople.org/plants/asimina-triloba-pawpaw
+        note: Growing notes for the pawpaw, a native fruit tree.
+      - title: Allium tricoccum (ramps)
+        source: Permapeople
+        url: https://permapeople.org/plants/allium-tricoccum
+        note: Growing notes for ramps.
+      - title: Downy serviceberry (Amelanchier arborea)
+        source: Permapeople
+        url: https://permapeople.org/plants/amelanchier-arborea-downy-serviceberry
+        note: Growing notes for the downy serviceberry.
+
+  - slug: food-preserving
+    title: Food preserving
+    order: 5
+    summary: Turning a harvest into pantry food that keeps, by drying, smoking and grinding.
+    land: [apartment, city-lot, acreage, hillside]
+    intro: >-
+      Preserving turns a short harvest into food that lasts. Drying is one of the simplest methods, and it works in a kitchen with a dehydrator or an oven, so it suits an apartment as well as a farm. The recipes on this site show a few pantry ideas being tested: smoked chipotles, dried ramp powder and mushroom broth powder.
+    site_pages:
+      - title: Smoked Homegrown Chipotles
+        url: /farms/recipes/smoked-chipotles/
+        kind: Recipe
+      - title: Dried Ramp Powder
+        url: /farms/recipes/dried-ramp-powder/
+        kind: Recipe
+      - title: Mushroom Broth Powder
+        url: /farms/recipes/mushroom-broth-powder/
+        kind: Recipe
+    links:
+      - title: Drying Food at Home
+        source: University of Kentucky Cooperative Extension
+        url: https://publications.mgcafe.uky.edu/fcs3-501
+        note: A Kentucky Extension publication on drying food safely at home.
+      - title: National Center for Home Food Preservation
+        source: University of Georgia
+        url: https://nchfp.uga.edu/
+        note: Research-based home food preservation guides.
+      - title: Food preservation and storage
+        source: Appropedia
+        url: https://www.appropedia.org/Food_preservation
+        note: An overview of ways to preserve and store food.
+      - title: Solar dehydrator
+        source: Appropedia
+        url: https://www.appropedia.org/Solar_dehydrator
+        note: Drying food with the sun.
+      - title: Preserving Food Without Freezing or Canning
+        source: Permies
+        url: https://permies.com/wiki/173521/Preserving-Food-Freezing-Canning-Gardeners
+        note: A book page in the Permies forums.
+
+  - slug: diy-builds
+    title: DIY builds & tools
+    order: 6
+    summary: Low-cost builds such as rain catchment, root cellars and solar dehydrators.
+    land: [apartment, city-lot, acreage, hillside]
+    intro: >-
+      Many useful farm projects can be built at low cost with simple materials. A rain barrel catches roof water for plants. A root cellar keeps vegetables cool through the winter. A solar dehydrator dries food with sunlight. Some builds, like sprouting jars or a small windowsill garden, need no outdoor space at all.
+    site_pages: []
+    links:
+      - title: Rainwater harvesting
+        source: Appropedia
+        url: https://www.appropedia.org/Rainwater_harvesting
+        note: Ways to collect and store rainwater.
+      - title: Soak Up the Rain, Rain Barrels
+        source: U.S. EPA
+        url: https://www.epa.gov/soakuptherain/soak-rain-rain-barrels
+        note: How rain barrels collect roof runoff.
+      - title: Set up a simple rainwater collection system
+        source: Permies
+        url: https://permies.com/wiki/144090/pep-plumbing-hot-water/Set-simple-rainwater-collection-system
+        note: A Permies badge project for rainwater collection.
+      - title: Root cellar
+        source: Appropedia
+        url: https://www.appropedia.org/Root_cellar
+        note: Storing root crops in a cool, earth-sheltered space.
+      - title: Solar dehydrator
+        source: Appropedia
+        url: https://www.appropedia.org/Solar_dehydrator
+        note: Building a dryer that uses the sun.
+      - title: Sprouting
+        source: Appropedia
+        url: https://www.appropedia.org/Sprouting
+        note: Growing sprouts indoors, with no garden needed.
+
+landowners:
+  links:
+    - title: Urban agriculture
+      source: Appropedia
+      url: https://www.appropedia.org/Urban_agriculture
+      note: Growing food in towns and cities, including shared and community spaces.
+    - title: Urban Agriculture
+      source: USDA National Agricultural Library
+      url: https://www.nal.usda.gov/farms-and-agricultural-production-systems/urban-agriculture
+      note: A library of resources on urban farming and gardening.
+    - title: Community land trust
+      source: Appropedia
+      url: https://www.appropedia.org/Community_land_trust
+      note: A model where land is held in trust for community benefit.
+    - title: International Center for Community Land Trusts
+      source: CLT Center
+      url: https://www.cltweb.org/
+      note: Background on how community land trusts work.
+    - title: Green Infrastructure
+      source: U.S. EPA
+      url: https://www.epa.gov/green-infrastructure
+      note: Using plants, soil and designed spaces to manage rainwater where it falls.
+    - title: Rain gardens
+      source: U.S. EPA
+      url: https://www.epa.gov/soakuptherain/soak-rain-rain-gardens
+      note: Planted dips that soak up runoff from roofs, driveways and lawns.
+    - title: Growing Together
+      source: Neighborhood Farms USA
+      url: https://neighborhoodfarmsusa.org/growing-together/
+      note: Neighborhood farms as shared growing spaces.

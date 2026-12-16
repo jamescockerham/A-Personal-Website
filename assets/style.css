@@ -73,3 +73,14 @@ main.wrap{padding-top:2.5rem;padding-bottom:3.5rem}
 .diagram{margin:1.4rem 0}.diagram img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fbf8f1}.diagram figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 .rg-head{margin:1.4rem 0 .6rem;font-size:1.15rem}
 .farm-item h2{font-size:1.3rem}.farm-item ol,.farm-item ul{padding-left:1.3rem}.farm-item blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--accent);color:var(--muted)}
+
+/* Farm projects wiki */
+.land-tags{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;list-style:none;margin:.6rem 0 .2rem}
+.land-tags li{border:1px solid var(--line);border-radius:99px;padding:.05rem .6rem;font-size:.78rem;color:var(--muted);background:var(--bg)}
+.land-tags li a{color:var(--muted);text-decoration:none}.land-tags li a:hover{color:var(--accent)}
+.card .land-tags{margin-top:.7rem}
+.land-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.land-card h3{font-size:1.08rem}.land-topics{padding-left:1.1rem;margin:.6rem 0 0}.land-topics li{margin:.15rem 0}
+.fits{margin:.4rem 0 1rem}.fits .lt{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:.05rem .6rem;font-size:.78rem;color:var(--muted);background:var(--panel);text-decoration:none;margin:.1rem .1rem}.fits .lt:hover{color:var(--accent)}
+.worth li{margin:.45rem 0}.topic-nav{margin-top:.4rem}
+.wiki-license{font-size:.9rem}
