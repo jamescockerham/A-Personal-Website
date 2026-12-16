@@ -12,12 +12,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="wrap" aria-label="Main">
-      <a href="/" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/><path d="M5 21h14"/></svg>James Cockerham</a>
+      <a href="/" class="logo">James Cockerham</a>
       <ul>
         <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
-        <li><a href="/farms/"{% if page.url == "/farms/" %} aria-current="page"{% endif %}>Farms</a></li>
         <li><a href="/b/"{% if page.url contains "/b/" %} aria-current="page"{% endif %}>Updates</a></li>
         <li><a href="/s/"{% if in_sessions == "/s/" %} aria-current="page"{% endif %}>Sessions</a></li>
+        <li><a href="/farms/"{% if page.url == "/farms/" %} aria-current="page"{% endif %}>Farms</a></li>
         <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
       </ul>
     </nav>
