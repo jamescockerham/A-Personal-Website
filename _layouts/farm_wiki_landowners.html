@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign w = site.data.farm_wiki %}
 <p class="kicker"><a href="/farms/wiki/">&larr; Farm projects wiki</a></p>
-<article class="post farm-item wiki-topic">
+<article class="post farm-item wiki-topic wiki-body">
   <p class="post-meta"><span class="tag soon">Land &amp; property</span></p>
   <h1>For landowners and developers</h1>
   <p class="lede">Making room for food, water and shared growing space on the land and in the places people build.</p>
@@ -19,17 +19,14 @@ layout: default
   </ul>
   <p>The wiki topics may help with the details. For example, see <a href="/farms/wiki/water-ponds/">Water &amp; ponds</a>, <a href="/farms/wiki/soil-terraces/">Soil &amp; terraces</a> and <a href="/farms/wiki/plants-guilds/">Plants &amp; guilds</a>.</p>
 
+  {{ content }}
+
   <h2>Worth a look</h2>
   <ul class="worth">
   {% for l in w.landowners.links %}
     <li><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a> <span class="small">– {{ l.source }}</span>{% if l.note %}<br><span class="small">{{ l.note }}</span>{% endif %}</li>
   {% endfor %}
   </ul>
-
-  <div class="band">
-    <h2 style="margin-top:0">A future idea</h2>
-    <p style="margin:0">A network of like-minded properties that share growing space, water projects and know-how is a future idea. There is nothing to sign up for yet.</p>
-  </div>
 
   <p class="small wiki-license">This wiki is free and open. Unless noted otherwise, its content is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Linked sites belong to their owners and keep their own terms.</p>
   <p class="post-foot"><a href="/farms/wiki/">&larr; Back to the Farm projects wiki</a></p>

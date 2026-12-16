@@ -1,0 +1,3 @@
+---
+slug: cachyos-hal0
+---

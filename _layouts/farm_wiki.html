@@ -5,7 +5,7 @@ layout: default
 {% assign t = nil %}
 {% for x in w.topics %}{% if x.slug == page.topic %}{% assign t = x %}{% endif %}{% endfor %}
 <p class="kicker"><a href="/farms/wiki/">&larr; Farm projects wiki</a></p>
-<article class="post farm-item wiki-topic">
+<article class="post farm-item wiki-topic wiki-body">
   <p class="post-meta"><span class="tag">Wiki topic</span></p>
   <h1>{{ t.title }}</h1>
   <p class="lede">{{ t.summary }}</p>
@@ -13,6 +13,8 @@ layout: default
 
 
   <p>{{ t.intro }}</p>
+
+  {{ content }}
 
   {% if t.site_pages and t.site_pages.size > 0 %}
   <h2>From this site</h2>
@@ -30,6 +32,11 @@ layout: default
   {% endfor %}
   </ul>
   {% if t.slug == "plants-guilds" %}<p class="small">Plant data from <a href="https://permapeople.org/">Permapeople.org</a>, licensed CC BY-SA 4.0.</p>{% endif %}
+
+  <h2>Land that fits</h2>
+  <ul class="land-tags topic-nav">
+  {% for lid in t.land %}{% for lt in w.land_types %}{% if lt.id == lid %}<li><a href="/farms/wiki/land/{{ lt.id }}/">{{ lt.name }}</a></li>{% endif %}{% endfor %}{% endfor %}
+  </ul>
 
   <h2>Other topics</h2>
   <ul class="land-tags topic-nav">
