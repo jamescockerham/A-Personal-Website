@@ -5,7 +5,7 @@ date: 2026-12-15
 summary: "Smoke red-ripe jalapeños low and slow, then finish them in a dehydrator. Grind for chipotle powder."
 ---
 
-Chipotles are smoked, dried jalapeños. This is one of the pantry ideas Cockerh.am Farms is testing.
+Chipotles are smoked, dried jalapeños.
 
 <h2>Ingredients</h2>
 <ul>
