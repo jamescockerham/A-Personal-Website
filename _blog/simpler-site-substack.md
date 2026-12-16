@@ -6,7 +6,7 @@ summary: "The site was cut back to Home, About and Blog, and the footer now link
 unlisted: false
 ---
 
-This site got simpler today. Before, the menu had pages like Homelab, Projects and Journal, and the footer linked to GitHub, X and the family genealogy site. Now the menu is just [Home](/), [About](/about/) and [Blog](/b/), and the footer has one link: my [Substack](https://substack.com/@krviewer).
+This site got simpler today. Before, the menu had pages like Homelab, Projects and Journal, and the footer linked to GitHub and X. Now the menu is just [Home](/), [About](/about/) and [Blog](/b/), and the footer has one link: my [Substack](https://substack.com/@krviewer).
 
 Later the same evening, the approved Home, About and Blog pages were restored after the site had rolled back to an older version. That brought back this blog at /b/, with its trip guides and a printable QR code page for each post.
 
