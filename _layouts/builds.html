@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+{{ content }}
+<ul class="grid two">
+{% for c in page.cards %}
+  <li class="card">
+    <span class="tag{% if c.soon %} soon{% endif %}">{{ c.tag }}</span>
+    <h3><a href="{{ c.url }}">{{ c.title }}</a></h3>
+    <p>{{ c.text }}</p>
+  </li>
+{% endfor %}
+</ul>
+
+{% include related-updates.html project="builds" heading="Progress on builds" %}
+
+{% include join-builds.html %}
+{% include substack-box.html %}

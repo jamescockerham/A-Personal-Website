@@ -3,7 +3,49 @@ layout: farm_wiki_landowners
 title: For landowners and developers
 permalink: /farms/wiki/landowners-developers/
 description: How property owners and developers can make room for food growing, water catchment and shared growing space.
+heading: For landowners and developers
+lede: Making room for food, water and shared growing space on the land and in the places people build.
+links:
+- title: Urban agriculture
+  source: Appropedia
+  url: https://www.appropedia.org/Urban_agriculture
+  note: Growing food in towns and cities, including shared and community spaces.
+- title: Urban Agriculture
+  source: USDA National Agricultural Library
+  url: https://www.nal.usda.gov/farms-and-agricultural-production-systems/urban-agriculture
+  note: A library of resources on urban farming and gardening.
+- title: Community land trust
+  source: Appropedia
+  url: https://www.appropedia.org/Community_land_trust
+  note: A model where land is held in trust for community benefit.
+- title: International Center for Community Land Trusts
+  source: CLT Center
+  url: https://www.cltweb.org/
+  note: Background on how community land trusts work.
+- title: Green Infrastructure
+  source: U.S. EPA
+  url: https://www.epa.gov/green-infrastructure
+  note: Using plants, soil and designed spaces to manage rainwater where it falls.
+- title: Rain gardens
+  source: U.S. EPA
+  url: https://www.epa.gov/soakuptherain/soak-rain-rain-gardens
+  note: Planted dips that soak up runoff from roofs, driveways and lawns.
+- title: Growing Together
+  source: Neighborhood Farms USA
+  url: https://neighborhoodfarmsusa.org/growing-together/
+  note: Neighborhood farms as shared growing spaces.
 ---
+
+Every piece of land handles rain, soil and plants, whether it is a single lot or a whole neighborhood. Property owners and developers can plan for that from the start: leave space for gardens or small farms, catch and slow rainwater instead of sending it all to drains, and set aside shared growing space that neighbors can use together.
+
+## Ideas to consider
+
+- **Room for food growing.** Garden plots, orchards or small farm areas can be part of a property or a development, not an afterthought.
+- **Water catchment.** Rain barrels, rain gardens, swales and ponds can hold rainwater on site and put it to use.
+- **Shared growing space.** Community gardens and neighborhood farms give people who don&apos;t own land a place to grow.
+- **Local help.** Conservation districts, extension offices and groups such as community land trusts can offer advice and models.
+
+The wiki topics may help with the details. For example, see [Water & ponds](/farms/wiki/water-ponds/), [Soil & terraces](/farms/wiki/soil-terraces/) and [Plants & guilds](/farms/wiki/plants-guilds/).
 
 ## Borrowing Holzer's ideas in Kentucky
 

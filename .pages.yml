@@ -1,54 +1,471 @@
+# Pages CMS settings for james.cockerh.am.
+# Each entry below is one page or list of pages, shown as plain text boxes in the editor.
+# Page addresses (permalinks) and layouts are kept in the files but hidden here, so links and QR codes keep working.
+
 media:
   input: assets/blog
   output: /assets/blog
+
+settings:
+  # Keep any file details that aren't shown as a box (addresses, layouts), so saving never breaks a page.
+  content:
+    merge: true
+
 content:
+  # ---------- Home ----------
   - name: home
-    label: Landing page
+    label: Home
     type: file
-    path: index.html
-    format: yaml-frontmatter
+    path: index.md
+    operations: { delete: false }
     fields:
-      - { name: title, label: Title, type: string }
-      - { name: description, label: Description (search/social preview), type: text }
-      - { name: body, label: Page content (HTML), type: code, options: { language: html } }
+      - { name: kicker, label: Small line above the name, type: string, description: "Currently: Lexington, Kentucky" }
+      - { name: heading, label: Big name at the top, type: string }
+      - { name: lede, label: Tagline under the name, type: string }
+      - { name: start_heading, label: "'Start here' heading", type: string }
+      - { name: start_intro, label: "'Start here' intro", type: text }
+      - name: chapters
+        label: The three chapter cards
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{tag}: {title}" } }
+        fields:
+          - { name: tag, label: Chapter label, type: string, description: "For example: Chapter 1" }
+          - { name: title, label: Chapter name, type: string }
+          - { name: line, label: "'The test' line", type: string }
+          - { name: text, label: Short description, type: text }
+          - name: links
+            label: Links at the bottom of the card
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Link text, type: string }
+              - { name: arrow, label: Add an arrow after the text, type: boolean, default: false }
+              - { name: url, label: Link address, type: string, description: "Keep as is unless the link should point somewhere else." }
+          - { name: url, label: Chapter page address, type: string, description: "Keep as is unless the chapter moves." }
+      - { name: latest_heading, label: "'Latest updates' heading", type: string }
+      - { name: latest_intro, label: "'Latest updates' line", type: string }
+      - { name: latest_link, label: Link under the latest updates, type: string }
+      - { name: join_heading, label: "'Join in' heading", type: string }
+      - name: join_items
+        label: "'Join in' lines"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Bold start, type: string, description: "For example: Try it" }
+          - { name: text, label: Rest of the line, type: string, description: "Links look like [words](/page/)." }
+      - { name: title, label: Page name in the browser tab, type: string }
+      - { name: description, label: Search/social preview text, type: text }
+      - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- About ----------
   - name: about
     label: About
     type: file
-    path: about.html
-    format: yaml-frontmatter
+    path: about.md
+    operations: { delete: false }
     fields:
-      - { name: title, label: Title, type: string }
-      - { name: permalink, label: Permalink, type: string, hidden: true, default: /about/ }
-      - { name: description, label: Description (search/social preview), type: text }
-      - { name: body, label: Page content (HTML), type: code, options: { language: html } }
+      - { name: kicker, label: Small line at the top, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: lede, label: Intro line under the heading, type: text }
+      - { name: body, label: About text, type: rich-text, description: "The Telegram, Rumble and Robinhood buttons are added automatically under this text." }
+      - { name: title, label: Page name in the browser tab, type: string }
+      - { name: description, label: Search/social preview text, type: text }
+      - { name: permalink, label: Address, type: string, hidden: true }
+      - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Updates (blog) ----------
+  - name: updates
+    label: Updates
+    type: group
+    items:
+      - name: blog
+        label: Updates (blog posts)
+        type: collection
+        path: _blog
+        filename: "{fields.slug}.md"
+        operations: { rename: false }
+        view:
+          fields: [title, date, project, unlisted]
+          primary: title
+          sort: [date, title]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: slug
+            label: Slug (part of the web address)
+            type: string
+            required: true
+            pattern: { regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: "Use lowercase letters, numbers and hyphens only." }
+            description: "Lowercase-with-hyphens. Becomes /b/<slug>/. NEVER change once the QR code has been shared."
+          - { name: date, label: Date, type: date, required: true }
+          - name: project
+            label: Chapter
+            type: select
+            description: Which chapter this update belongs to. It decides where the update is listed.
+            options:
+              values:
+                - { value: builds, label: "Chapter 1 · Builds & projects" }
+                - { value: psi, label: "Chapter 2 · Psi practice" }
+                - { value: farms, label: "Chapter 3 · Farm notes" }
+                - { value: site, label: This site }
+                - { value: trips, label: Folding-bike trips }
+          - { name: summary, label: Summary, type: text, description: Shown on the Updates page and on the home page. }
+          - { name: unlisted, label: Hide from the Updates list, type: boolean, default: false, description: "On = the post still works at its link, but isn't listed." }
+          - name: body
+            label: Post text
+            type: rich-text
+            options:
+              preserve:
+                - { start: "{{", end: "}}" }
+                - { start: "{%", end: "%}" }
+
+      - name: updates_page
+        label: Updates page (top of /b/)
+        type: file
+        path: b/index.md
+        operations: { delete: false }
+        fields:
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Builds & projects ----------
+  - name: builds
+    label: Builds & projects
+    type: group
+    items:
+      - name: builds_page
+        label: Builds & projects page
+        type: file
+        path: projects.md
+        operations: { delete: false }
+        fields:
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro line under the heading, type: string }
+          - { name: body, label: Intro text, type: rich-text }
+          - name: cards
+            label: Project cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Card title, type: string }
+              - { name: tag, label: Small label, type: string, description: "For example: web app" }
+              - { name: soon, label: Show the label in the 'coming soon' color, type: boolean, default: false }
+              - { name: text, label: Card text, type: text }
+              - { name: url, label: Link address, type: string, description: "Keep as is unless the card should point somewhere else." }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: open_source
+        label: Open-source projects page
+        type: file
+        path: projects/open-source/index.md
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - name: projects
+            label: Planned open-source projects
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Project name, type: string }
+              - { name: status, label: Status label, type: string }
+              - { name: name_note, label: Small note under the name, type: string, description: "For example: Working name" }
+              - { name: text, label: Description, type: text }
+              - { name: license, label: License, type: string }
+          - { name: band, label: Green box under the projects, type: rich-text }
+          - { name: body, label: Text under the green box, type: rich-text }
+          - { name: kicker, label: Back link text at the top, type: string }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Psi practice ----------
+  - name: psi
+    label: Psi practice
+    type: group
+    items:
+      - name: psi_page
+        label: Psi practice page
+        type: file
+        path: projects/psi/index.md
+        operations: { delete: false }
+        fields:
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - name: cards
+            label: Practice cards
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Card title, type: string }
+              - { name: tag, label: Small label, type: string }
+              - { name: text, label: Card text, type: text }
+              - { name: url, label: Link address, type: string, description: "Keep as is unless the card should point somewhere else." }
+          - name: body
+            label: Text under the cards
+            type: rich-text
+            description: "The credit line and the note about chance."
+            options:
+              html: { keep: [div.note] }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: psi_guide
+        label: Truth vs. Falsehood guide
+        type: file
+        path: projects/psi/truth-falsehood-training/index.md
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - name: body
+            label: Guide text
+            type: rich-text
+            description: "The two tables and the note box are kept as they are; the score box at the end is added automatically."
+            options:
+              html: { keep: [div.note, div.guide-table-wrap] }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: sessions_page
+        label: Sessions page
+        type: file
+        path: s/index.md
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: body, label: Page text, type: rich-text, description: "The list of sessions is added automatically under this text." }
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: verify_page
+        label: Verify page
+        type: file
+        path: s/verify/index.md
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: body, label: Instructions under the file checker, type: rich-text, description: "The file checker box itself stays as it is." }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Farms ----------
   - name: farms
     label: Farms
+    type: group
+    items:
+      - name: farms_page
+        label: Farms page
+        type: file
+        path: farms.md
+        operations: { delete: false }
+        fields:
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: chapter_line, label: "'The test here' line", type: text }
+          - name: body
+            label: Page text
+            type: rich-text
+            description: "The wiki card, guides and recipes are filled in automatically where the text says so."
+            options:
+              preserve:
+                - { start: "{{", end: "}}" }
+                - { start: "{%", end: "%}" }
+          - name: wiki_card
+            label: Farm wiki card
+            type: object
+            list: { max: 1, collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Card title, type: string }
+              - { name: tag, label: Small label, type: string }
+              - { name: text, label: Card text, type: text }
+              - { name: url, label: Link address, type: string, description: "Keep as is." }
+          - { name: band, label: Green box near the bottom, type: rich-text }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: farm_items
+        label: Farm recipes & guides
+        type: collection
+        path: _farms
+        operations: { rename: false }
+        view:
+          fields: [title, kind, date]
+          primary: title
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: kind
+            label: Type
+            type: select
+            options: { values: [Guide, Recipe] }
+          - { name: summary, label: Short summary, type: text, description: Shown on the Farms page card. }
+          - { name: date, label: Date, type: date }
+          - { name: body, label: Text, type: rich-text }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Farm wiki ----------
+  - name: farm_wiki
+    label: Farm wiki
+    type: group
+    items:
+      - name: wiki_home
+        label: Farm wiki front page
+        type: file
+        path: farms/wiki/index.md
+        operations: { delete: false }
+        fields:
+          - { name: kicker, label: Small line at the top, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: intro, label: Intro paragraph, type: text }
+          - { name: safety, label: "'Before you dig or build' note", type: rich-text }
+          - { name: topics_heading, label: "'Browse by topic' heading", type: string }
+          - { name: land_heading, label: "'Start with the land you have' heading", type: string }
+          - { name: land_intro, label: "'Start with the land you have' line", type: string }
+          - { name: landowners_heading, label: "'For landowners and developers' heading", type: string }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: wiki_topics
+        label: Farm wiki topics
+        type: collection
+        path: _farm_wiki
+        subfolders: false
+        operations: { rename: false }
+        view:
+          fields: [title, order]
+          primary: title
+          sort: [order]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: title, label: Topic name, type: string, required: true }
+          - { name: summary, label: Short summary, type: text, description: Shown on the wiki front page card and under the topic heading. }
+          - { name: intro, label: Intro paragraph, type: text }
+          - name: land
+            label: Land that fits this topic
+            type: select
+            list: true
+            options:
+              values:
+                - { value: apartment, label: City apartment or balcony }
+                - { value: city-lot, label: City lot or backyard }
+                - { value: acreage, label: Small acreage }
+                - { value: hillside, label: Hillside or rural land }
+          - { name: body, label: Topic text, type: rich-text }
+          - name: site_pages
+            label: Pages from this site ('From this site')
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Page title, type: string }
+              - { name: url, label: Page address, type: string }
+              - { name: kind, label: Type, type: string, description: "For example: Guide or Recipe" }
+              - { name: note, label: Short note, type: string }
+          - name: links
+            label: Links to other sites ('Worth a look')
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Link title, type: string }
+              - { name: source, label: Website name, type: string }
+              - { name: url, label: Link address, type: string }
+              - { name: note, label: Short note, type: string }
+          - { name: order, label: Position in the topic list, type: number }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: slug, label: Slug, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: wiki_land
+        label: Farm wiki land pages
+        type: collection
+        path: _farm_wiki/land
+        operations: { rename: false }
+        view:
+          fields: [title, order]
+          primary: title
+          sort: [order]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: title, label: Land type name, type: string, required: true }
+          - { name: short, label: Short name, type: string, description: Used on the small labels on topic cards. }
+          - { name: blurb, label: One-line description, type: text, description: Shown on the wiki front page and under the heading. }
+          - { name: body, label: Page text, type: rich-text }
+          - { name: order, label: Position in the list, type: number }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: land, label: Land id, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+      - name: wiki_landowners
+        label: For landowners and developers
+        type: file
+        path: farms/wiki/landowners-developers.md
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lede, label: Intro under the heading, type: text }
+          - { name: body, label: Page text, type: rich-text }
+          - name: links
+            label: Links to other sites ('Worth a look')
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{title}" } }
+            fields:
+              - { name: title, label: Link title, type: string }
+              - { name: source, label: Website name, type: string }
+              - { name: url, label: Link address, type: string }
+              - { name: note, label: Short note, type: string }
+          - { name: title, label: Page name in the browser tab, type: string }
+          - { name: description, label: Search/social preview text, type: text }
+          - { name: permalink, label: Address, type: string, hidden: true }
+          - { name: layout, label: Layout, type: string, hidden: true }
+
+  # ---------- Say hi ----------
+  - name: say_hi
+    label: Say hi
     type: file
-    path: farms.html
-    format: yaml-frontmatter
+    path: say-hi/index.md
+    operations: { delete: false }
     fields:
-      - { name: title, label: Title, type: string }
-      - { name: permalink, label: Permalink, type: string, hidden: true, default: /farms/ }
-      - { name: description, label: Description (search/social preview), type: text }
-      - { name: body, label: Page content (HTML), type: code, options: { language: html } }
-  - name: blog
-    label: Blog posts (Updates)
-    type: collection
-    path: _blog
-    filename: "{fields.slug}.md"
-    view:
-      fields: [title, date, unlisted]
-      primary: title
-      sort: [date, title]
-      default: { sort: date, order: desc }
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - name: slug
-        label: Slug
-        type: string
-        required: true
-        description: "Lowercase-with-hyphens. Becomes /b/<slug>/. NEVER change once the QR code has been shared."
-      - { name: date, label: Date, type: date, required: true }
-      - { name: summary, label: Summary, type: text, description: Shown on /b/ }
-      - { name: unlisted, label: Hidden from /b/ list, type: boolean, default: false }
-      - { name: body, label: Body, type: rich-text }
+      - { name: heading, label: Heading, type: string }
+      - { name: lede, label: Intro under the heading, type: text }
+      - { name: form_note, label: Small note under the contact form, type: text }
+      - name: body
+        label: Text under the form
+        type: rich-text
+        description: "The Telegram link is filled in automatically."
+        options:
+          preserve:
+            - { start: "{{", end: "}}" }
+            - { start: "{%", end: "%}" }
+      - { name: kicker, label: Small line at the top, type: string }
+      - { name: title, label: Page name in the browser tab, type: string }
+      - { name: description, label: Search/social preview text, type: text }
+      - { name: permalink, label: Address, type: string, hidden: true }
+      - { name: layout, label: Layout, type: string, hidden: true }

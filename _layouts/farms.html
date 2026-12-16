@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+<p class="chapter-line">{{ page.chapter_line }}</p>
+
+{{ content }}
+<div class="band">
+  <p style="margin:0">{{ page.band | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+</div>
+
+{% include related-updates.html project="farms" heading="Farm news in the updates" %}
+
+{% include join-farms.html %}
+{% include substack-box.html %}

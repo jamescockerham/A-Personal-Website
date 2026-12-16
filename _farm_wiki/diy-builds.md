@@ -1,7 +1,41 @@
 ---
-topic: diy-builds
-title: "DIY builds & tools"
-description: "Low-cost builds such as rain catchment, root cellars and solar dehydrators."
+slug: diy-builds
+title: DIY builds & tools
+order: 6
+summary: Low-cost builds such as rain catchment, root cellars and solar dehydrators.
+land:
+- apartment
+- city-lot
+- acreage
+- hillside
+intro: Many useful farm projects can be built at low cost with simple materials. A rain barrel catches roof water for plants. A root cellar keeps vegetables cool through the winter. A solar dehydrator dries food with sunlight. Some builds, like sprouting jars or a small windowsill garden, need no outdoor space at all.
+site_pages: []
+links:
+- title: Rainwater harvesting
+  source: Appropedia
+  url: https://www.appropedia.org/Rainwater_harvesting
+  note: Ways to collect and store rainwater.
+- title: Soak Up the Rain, Rain Barrels
+  source: U.S. EPA
+  url: https://www.epa.gov/soakuptherain/soak-rain-rain-barrels
+  note: How rain barrels collect roof runoff.
+- title: Set up a simple rainwater collection system
+  source: Permies
+  url: https://permies.com/wiki/144090/pep-plumbing-hot-water/Set-simple-rainwater-collection-system
+  note: A Permies badge project for rainwater collection.
+- title: Root cellar
+  source: Appropedia
+  url: https://www.appropedia.org/Root_cellar
+  note: Storing root crops in a cool, earth-sheltered space.
+- title: Solar dehydrator
+  source: Appropedia
+  url: https://www.appropedia.org/Solar_dehydrator
+  note: Building a dryer that uses the sun.
+- title: Sprouting
+  source: Appropedia
+  url: https://www.appropedia.org/Sprouting
+  note: Growing sprouts indoors, with no garden needed.
+description: Low-cost builds such as rain catchment, root cellars and solar dehydrators.
 ---
 
 ## Low-cost builds to start with

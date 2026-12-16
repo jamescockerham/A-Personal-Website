@@ -66,41 +66,30 @@ Don't put any example or test sessions in the repo. The `_sessions` folder doesn
 
 The wiki lives at `https://james.cockerh.am/farms/wiki/`, inside the Farms section. The hub lists the topics and a second way to browse, "Start with the land you have". Topic pages are at `/farms/wiki/<topic>/`, and `/farms/wiki/landowners-developers/` is the page for landowners and developers.
 
-All wiki text, topics, land types and outbound links are in one file: `_data/farm_wiki.yml`.
+Each wiki page is edited on its own, in Pages CMS (`.pages.yml`) or directly in its file. `_data/farm_wiki.yml` is no longer read by the site; it is kept only as a record.
 
-**Add a link to an existing topic.** Under that topic's `links:` list, add:
+- **Topic pages** are `_farm_wiki/<slug>.md`. Their front matter holds `slug`, `title`, `order`, `summary`, `land:` (any of `apartment`, `city-lot`, `acreage`, `hillside`), `intro`, `site_pages:` and `links:`. The longer text is the Markdown body.
+- **Land type pages** are `_farm_wiki/land/<id>.md`, with `land: <id>`, `title`, `short`, `blurb` and `order`.
+- **The wiki front page** text is in the front matter of `farms/wiki/index.md`; **For landowners and developers** is `farms/wiki/landowners-developers.md`, with its links in `links:`.
+
+**Add a link to an existing topic.** Under that topic's `links:` list in `_farm_wiki/<slug>.md`, add:
 ```yaml
-      - title: Page title
-        source: Appropedia        # the site it comes from
-        url: https://www.appropedia.org/Example
-        note: One short line on what the page offers.   # optional
+- title: Page title
+  source: Appropedia        # the site it comes from
+  url: https://www.appropedia.org/Example
+  note: One short line on what the page offers.   # optional
 ```
 Only link pages you have opened yourself and that load (HTTP 200). Don't invent links.
 
-**Add a guide or recipe from this site to a topic.** Under that topic's `site_pages:` list, add:
-```yaml
-      - title: Page title
-        url: /farms/recipes/example/
-        kind: Recipe             # or Guide
-        note: One short line.    # optional
-```
-
-**Add a new topic.**
-1. Add a new entry to `topics:` in `_data/farm_wiki.yml`, copying an existing topic. Give it a new `slug` (lowercase-with-hyphens), a `title`, the next `order` number, a `summary`, an `intro` of 2-4 plain sentences, `land:` (any of `apartment`, `city-lot`, `acreage`, `hillside`), and its `site_pages:` and `links:`.
-2. Create `_farm_wiki/<slug>.md` containing only:
-   ```yaml
-   ---
-   topic: <slug>                 # must match the slug in _data/farm_wiki.yml
-   title: "Topic title"           # used for the browser tab and search results
-   description: "One sentence"    # optional; same as the topic summary
-   ---
-   ```
-   This publishes the topic at `/farms/wiki/<slug>/`. Don't rename a slug once it has been shared.
-
-**Land types.** The four land types are listed under `land_types:`. A topic shows up under each land type named in its `land:` list, and those land types appear as "Fits" tags on the topic page.
+**Add a new topic.** Copy an existing `_farm_wiki/<slug>.md` to a new file named with the new slug (lowercase-with-hyphens), give it the next `order` number, and update its fields and text. Don't rename a slug once it has been shared.
 
 The wiki content is shared under CC BY-SA 4.0. Only publish wiki content James has approved. Never include home addresses, land or lot locations, family names, work details, contact details or homelab details.
 
-**Topic page content.** Each topic's longer text (sections, cautions, sources) is the Markdown body of `_farm_wiki/<slug>.md`, below its front matter. The topic layout shows it between the intro and "From this site".
 
-**Land type pages.** Each land type has its own page at `/farms/wiki/land/<id>/`, made from `_farm_wiki/land/<id>.md` with `layout: farm_wiki_land` and `land: <id>` (the land type id in `_data/farm_wiki.yml`). The hub's land cards link to these pages.
+## Editing in Pages CMS
+
+`.pages.yml` lists every page as plain text boxes, in this order: Home, About, Updates, Builds & projects, Psi practice, Farms, Farm wiki, Say hi. Page text lives in Markdown bodies and front matter fields; the HTML layout is in `_layouts/` and `_includes/`. Permalinks and layouts are hidden in the editor, and `settings.content.merge: true` keeps keys the forms don't show.
+
+Pages CMS saves straight to whichever branch is selected. A save on `main` goes live as soon as GitHub Pages rebuilds, with no privacy check. Safe flow: edit on a draft branch (or tell Blog Publisher what to change), then say "check site" so the change is privacy-checked before it is merged.
+
+Pages CMS can't create the `_blog_qr/<slug>.md` stub for a new post. Blog Publisher adds it when publishing.

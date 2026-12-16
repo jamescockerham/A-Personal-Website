@@ -1,11 +1,9 @@
 ---
-title: Updates
-permalink: /b/
-description: Updates from James Cockerham on what he's working on in public, grouped by builds, psi practice and farm notes, plus older trip guides.
+layout: default
 ---
-<p class="kicker">Updates</p>
-<h1>Progress on the work</h1>
-<p class="lede">Each update is a step of progress on one part of the site: trying something, checking it, and writing down what happened. Older trip guides are here too.</p>
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
 
 {% assign groups = "builds,psi,farms,site,trips" | split: "," %}
 <p class="jump">Jump to: {% for g in groups %}{% assign sec = site.data.sections[g] %}<a href="#{{ g }}">{{ sec.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>

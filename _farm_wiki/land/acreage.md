@@ -4,6 +4,9 @@ land: acreage
 title: "Small acreage"
 description: "Bigger beds, berry rows, mushroom beds, orchards and small builds for a few acres."
 permalink: /farms/wiki/land/acreage/
+short: Small acreage
+blurb: Room for bigger beds, orchards, ponds and small builds.
+order: 3
 ---
 
 A few acres give room for bigger beds, berry rows, fruit trees, mushroom beds and small builds. Start with small tests and grow slowly.

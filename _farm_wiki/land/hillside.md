@@ -4,6 +4,9 @@ land: hillside
 title: "Hillside or rural land"
 description: "Forest farming, fruit and nut guilds, planted contours and, later, ponds for hillside or rural land in Kentucky."
 permalink: /farms/wiki/land/hillside/
+short: Hillside or rural land
+blurb: Holzer-style terraces, pond chains and micro-hydro.
+order: 4
 ---
 
 Hillside and rural land in Kentucky can be wooded slopes, open hills or land along a creek or river. Each part suits different projects. The site's guide [An Appalachian hillside, Sepp Holzer style](/farms/guides/appalachian-hillside-holzer-style/) sketches how Holzer's ideas could fit a Kentucky hillside.

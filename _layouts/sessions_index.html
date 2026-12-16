@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<p class="kicker"><a href="/projects/psi/">← Chapter 2 · Psi practice</a></p>
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+{{ content }}
+{% assign sess = site.sessions | where_exp: "p", "p.unlisted != true" | sort: "start_time" | reverse %}
+{% if sess.size > 0 %}
+<ul class="sess-list">
+{% for p in sess %}
+  <li class="card sess">
+    {% if p.revealed == true and p.canvas %}<a href="{{ p.url }}"><img src="/assets/sessions/{{ p.slug }}/{{ p.canvas }}" alt="Canvas from session {{ p.trn }}" loading="lazy"></a>{% endif %}
+    <div>
+      <h3><a href="{{ p.url }}">{{ p.title | default: p.trn }}</a>{% if p.revealed != true %}<span class="badge">Target still hidden</span>{% endif %}</h3>
+      <p>TRN <span class="mono">{{ p.trn }}</span> · {% if p.time_display == "date" %}{{ p.start_time | date: "%b %-d, %Y" }}{% else %}{{ p.start_time | date: "%b %-d, %Y, %-I:%M:%S %p (UTC%:z)" }}{% endif %}{% if p.revealed == true and p.blind_check %} · <span class="tag">1 of 4</span>{% endif %}</p>
+      {% if p.tags.size > 0 %}<p>{% for t in p.tags %}<span class="tag">{{ t }}</span> {% endfor %}</p>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No sessions posted yet. When one goes up, it will be listed here.</p>
+{% endif %}
+
+<section class="door join">
+  <h2>Check it yourself</h2>
+  <p>When a session is posted, you can download its files and proofs and <a href="/s/verify/">check them on the verify page</a>. Questions? <a href="/say-hi/">Say hi</a>.</p>
+</section>

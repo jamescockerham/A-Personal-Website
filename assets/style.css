@@ -117,3 +117,9 @@ main.wrap{padding-top:2.5rem;padding-bottom:3.5rem}
 .follow-title{font-weight:700;color:var(--text);margin-bottom:.2rem!important}
 .follow-links a{margin:0 .1rem}
 .substack-box{background:var(--leaf-soft)}
+
+/* Guide tables (same look as the earlier inline-styled tables). */
+.guide-table-wrap{overflow-x:auto}
+table.guide-table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+table.guide-table th{text-align:left;border-bottom:2px solid var(--line);padding:.4rem .5rem}
+table.guide-table td{border-bottom:1px solid var(--line);padding:.4rem .5rem}

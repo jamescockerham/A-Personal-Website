@@ -7,18 +7,18 @@ summary: "Smoke red-ripe jalapeños low and slow, then finish them in a dehydrat
 
 Chipotles are smoked, dried jalapeños. This is one of the pantry ideas Cockerh.am Farms is testing.
 
-<h2>Ingredients</h2>
-<ul>
-  <li>2 pounds red-ripe jalapeños</li>
-  <li>Hardwood for smoking, such as pecan or hickory</li>
-</ul>
+## Ingredients
 
-<h2>Steps</h2>
-<ol>
-  <li>Smoke the jalapeños at 200°F for 8 to 12 hours, until they feel leathery.</li>
-  <li>Finish them in a dehydrator at 135°F until they are brittle.</li>
-  <li>Grind them for chipotle powder, or keep them whole.</li>
-</ol>
+- 2 pounds red-ripe jalapeños
+- Hardwood for smoking, such as pecan or hickory
 
-<p>Store dried peppers airtight, away from heat and light.</p>
-<p class="small">From the Cockerh.am Farms recipe notes. Nothing is for sale.</p>
+## Steps
+
+1. Smoke the jalapeños at 200°F for 8 to 12 hours, until they feel leathery.
+2. Finish them in a dehydrator at 135°F until they are brittle.
+3. Grind them for chipotle powder, or keep them whole.
+
+Store dried peppers airtight, away from heat and light.
+
+From the Cockerh.am Farms recipe notes. Nothing is for sale.
+{: .small}

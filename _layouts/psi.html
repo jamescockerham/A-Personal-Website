@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+
+<ul class="grid two">
+{% for c in page.cards %}
+  <li class="card">
+    <span class="tag">{{ c.tag }}</span>
+    <h3><a href="{{ c.url }}">{{ c.title }}</a></h3>
+    <p>{{ c.text }}</p>
+  </li>
+{% endfor %}
+</ul>
+
+{{ content }}
+{% include related-updates.html project="psi" heading="Progress on psi practice" %}
+
+{% include join-psi.html %}

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<p class="kicker">{{ page.kicker }}</p>
+<h1>{{ page.heading }}</h1>
+<p class="lede">{{ page.lede }}</p>
+
+<section class="door placeholder" aria-label="Contact form (preview placeholder)">
+  <p class="preview-label">Preview placeholder · not working yet</p>
+  <form class="ph-form" onsubmit="return false" aria-disabled="true">
+    <label>Your name <span class="small">(optional)</span><input type="text" name="name" disabled></label>
+    <label>What would you like to tell me?<textarea name="message" rows="5" disabled></textarea></label>
+    <p><button class="btn" type="button" disabled>Send (not open yet)</button></p>
+  </form>
+  <p class="small">{{ page.form_note }}</p>
+</section>
+
+{{ content }}
