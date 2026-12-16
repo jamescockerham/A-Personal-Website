@@ -1,16 +1,16 @@
 ---
-title: Blog
+title: Updates
 permalink: /b/
-description: Posts by James Cockerham.
+description: Weekly updates from James Cockerham on what he's working on in public, plus older trip guides.
 ---
-<p class="kicker">$ ls -t ~/blog</p>
-<h1>Blog</h1>
-<p class="lede">Trip guides, notes, and things worth sharing.</p>
+<p class="kicker">Updates</p>
+<h1>What I'm working on</h1>
+<p class="lede">A short update each week on my public projects: the farm, Sessions and Locus. Older trip guides are here too.</p>
 {% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
 <ul class="grid">
 {% for p in posts %}
   <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 30 }}</p></li>
 {% else %}
-  <li class="card"><p>No posts yet.</p></li>
+  <li class="card"><p>No updates yet.</p></li>
 {% endfor %}
 </ul>

@@ -1,18 +1,61 @@
 ---
 title: Home
-description: James Cockerham, Lexington, Kentucky. Trip notes, and a practice log of blind drawing sessions you can check yourself.
+description: James Cockerham, Lexington, Kentucky. Growing food in containers, on a city lot and on family land, and planning a small farm pantry called Cockerh.am Farms.
 ---
-<p class="kicker">$ whoami</p>
-<h1>James Cockerham</h1>
-<p class="lede">Based in Lexington, Kentucky. I teach myself by building, breaking and rebuilding, and I keep an open record of the work.</p>
-<p>I've been hands-on with PCs since I got my first one at 13. I'm comfortable with hardware, and I learn the software that interests me by building it. The <a href="/b/">blog</a> has folding-bike trip guides and other notes worth sharing. <a href="/s/">Sessions</a> is a practice log. I draw toward a hidden target, lock the page, then show the target and the proofs so you can check the record yourself.</p>
-<p><a class="btn" href="/b/">Read the blog</a><a class="btn" href="/about/">About me</a><a class="btn" href="/s/">Sessions</a></p>
+<section class="hero">
+  <div>
+    <p class="kicker">Lexington, Kentucky</p>
+    <h1>Growing food, and building Cockerh.am Farms.</h1>
+    <p class="lede">I'm James. I grow food in containers at home, on a city lot and on family land in Kentucky. The plan is a small farm pantry of dried, shelf-stable foods made from what I grow.</p>
+    <p><a class="btn primary" href="/farms/">See the farm plan</a><a class="btn" href="/b/">Read the updates</a></p>
+  </div>
+  <div class="hero-art"><svg viewBox="0 0 320 200" role="img" aria-label="Drawing of a small garden: a sun, a pot of herbs, and rows of plants">
+  <circle cx="262" cy="46" r="22" fill="var(--sun)" stroke="var(--accent2)" stroke-width="2"/>
+  <path d="M0 160 Q80 140 160 152 T320 148 V200 H0Z" fill="var(--soil)" opacity=".18"/>
+  <g stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M150 160v-38"/><path d="M150 132c0-14 10-22 26-22 0 14-10 22-26 22z" fill="var(--leaf-soft)"/><path d="M150 140c0-11-8-18-22-18 0 11 8 18 22 18z" fill="var(--leaf-soft)"/>
+    <path d="M200 162v-26"/><path d="M200 142c0-10 7-16 18-16 0 10-7 16-18 16z" fill="var(--leaf-soft)"/>
+    <path d="M240 160v-32"/><path d="M240 136c0-12 9-19 22-19 0 12-9 19-22 19z" fill="var(--leaf-soft)"/><path d="M240 146c0-9-7-15-17-15 0 9 7 15 17 15z" fill="var(--leaf-soft)"/>
+    <path d="M280 158v-20"/><path d="M280 144c0-8 6-13 14-13 0 8-6 13-14 13z" fill="var(--leaf-soft)"/>
+  </g>
+  <g>
+    <path d="M40 120h62l-8 44H48z" fill="var(--accent2)" opacity=".85"/>
+    <g stroke="var(--accent)" stroke-width="3" stroke-linecap="round"><path d="M71 120V88"/><path d="M60 120l-6-22"/><path d="M82 120l7-24"/></g>
+    <g fill="var(--accent)"><circle cx="71" cy="86" r="6"/><circle cx="53" cy="96" r="5"/><circle cx="90" cy="94" r="5"/><circle cx="64" cy="104" r="4"/><circle cx="79" cy="104" r="4"/></g>
+  </g>
+</svg></div>
+</section>
 
-<h2>What I'm working on</h2>
+<div class="band">
+  <span class="tag soon">Coming later</span>
+  <h2>Cockerh.am Farms</h2>
+  <p>Nothing is for sale yet. Right now I'm growing, testing recipes and learning Kentucky's rules for home-made food. Ideas I'm testing for the pantry:</p>
+  <ul class="pantry">
+    <li>Smoked chipotles</li><li>Dried peppers</li><li>Dried herbs</li><li>Mushroom powders</li><li>Black walnuts</li><li>Blackberry jam</li>
+  </ul>
+  <p><a href="/farms/">How it's coming together &rarr;</a></p>
+</div>
+
+<h2>Where it grows</h2>
 <ul class="grid">
-  <li class="card"><span class="tag">web app</span><h3><a href="/locus/">Locus</a></h3><p>“Compiled Map”, a web app I'm building and iterating on.</p></li>
-  <li class="card"><span class="tag">practice log</span><h3><a href="/s/">Sessions</a></h3><p>Blind drawing sessions with a hidden target, then a reveal and proofs you can check.</p></li>
+  <li class="card"><span class="num">1</span><h3>Containers at home</h3><p>Pots of herbs and peppers. Small, close by, easy to check every day.</p></li>
+  <li class="card"><span class="num">2</span><h3>A city lot</h3><p>More room for bigger beds and crops that need space.</p></li>
+  <li class="card"><span class="num">3</span><h3>Family land</h3><p>Old trees, wild berries and room to try things over the long run.</p></li>
 </ul>
 
-<h2>How I work</h2>
-<p>I decide what my setup should do; a team of AI assistants helps me keep track of the details. It lets one person run a surprisingly capable little setup, and I learn something every time.</p>
+<h2>Latest updates</h2>
+{% assign posts = site.blog | where_exp: "p", "p.unlisted != true" | sort: "date" | reverse %}
+<ul class="grid">
+{% for p in posts limit:3 %}
+  <li class="card"><span class="tag">{{ p.date | date: "%b %-d, %Y" }}</span><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary | default: p.excerpt | strip_html | truncatewords: 24 }}</p></li>
+{% else %}
+  <li class="card"><p>No updates yet.</p></li>
+{% endfor %}
+</ul>
+<p><a href="/b/">All updates &rarr;</a></p>
+
+<h2>Other things I'm building</h2>
+<ul class="grid">
+  <li class="card"><span class="tag">web app</span><h3><a href="/locus/">Locus</a></h3><p>“Compiled Map”, a web app I'm building and improving.</p></li>
+  <li class="card"><span class="tag">practice log</span><h3><a href="/s/">Sessions</a></h3><p>Blind drawing sessions with a hidden target, then a reveal and proofs you can check.</p></li>
+</ul>

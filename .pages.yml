@@ -21,8 +21,18 @@ content:
       - { name: permalink, label: Permalink, type: string, hidden: true, default: /about/ }
       - { name: description, label: Description (search/social preview), type: text }
       - { name: body, label: Page content (HTML), type: code, options: { language: html } }
+  - name: farms
+    label: Farms
+    type: file
+    path: farms.html
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: permalink, label: Permalink, type: string, hidden: true, default: /farms/ }
+      - { name: description, label: Description (search/social preview), type: text }
+      - { name: body, label: Page content (HTML), type: code, options: { language: html } }
   - name: blog
-    label: Blog posts
+    label: Blog posts (Updates)
     type: collection
     path: _blog
     filename: "{fields.slug}.md"
