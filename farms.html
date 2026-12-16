@@ -1,7 +1,7 @@
 ---
 title: Cockerh.am Farms
 permalink: /farms/
-description: James Cockerham manages Cockerh.am Farms, a small family farm-pantry project in Kentucky. Nothing is for sale yet.
+description: James Cockerham manages Cockerh.am Farms, a small family farm-pantry project in Kentucky. Nothing is for sale yet. Recipes and guides worth sharing.
 ---
 <p class="kicker">Family project · not open yet</p>
 <h1>Cockerh.am Farms</h1>
@@ -15,6 +15,25 @@ description: James Cockerham manages Cockerh.am Farms, a small family farm-pantr
   <li>Smoked chipotles</li><li>Dried peppers</li><li>Dried herbs</li><li>Mushroom powders</li><li>Black walnuts</li><li>Blackberry jam</li>
 </ul>
 <p class="small">The aim is to grow organically. Nothing here is certified organic.</p>
+
+<h2 id="recipes-guides">Recipes &amp; Guides</h2>
+<p>Farm recipes and guides worth a share.</p>
+
+<h3 class="rg-head">Guides</h3>
+<ul class="grid">
+{% assign guides = site.farms | where: "kind", "Guide" | sort: "date" | reverse %}
+{% for g in guides %}
+  <li class="card"><span class="tag soon">Guide</span><h3><a href="{{ g.url }}">{{ g.title }}</a></h3><p>{{ g.summary }}</p></li>
+{% endfor %}
+</ul>
+
+<h3 class="rg-head">Recipes</h3>
+<ul class="grid">
+{% assign recipes = site.farms | where: "kind", "Recipe" | sort: "title" %}
+{% for rcp in recipes %}
+  <li class="card"><span class="tag">Recipe</span><h3><a href="{{ rcp.url }}">{{ rcp.title }}</a></h3><p>{{ rcp.summary }}</p></li>
+{% endfor %}
+</ul>
 
 <div class="band">
   <p style="margin:0">There's no ordering or payment, and nothing is for sale. When there's news, it will show up in the <a href="/b/">updates</a>.</p>
