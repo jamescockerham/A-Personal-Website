@@ -10,6 +10,10 @@ layout: default
 
 <p>Each topic gathers our own guides and recipes together with hand-picked links to places that share practical knowledge freely, such as Sepp Holzer's Krameterhof, Permies, Appropedia and Permapeople. Start with a topic, or start with the land you have.</p>
 
+<div class="note wiki-safety">
+  <p style="margin:0"><strong>Before you dig or build on land:</strong> ask NRCS or your county <a href="https://eec.ky.gov/Natural-Resources/Conservation/Pages/Conservation-Districts.aspx">conservation district</a> for a free site visit first. Check for <a href="https://www.uky.edu/KGS/karst/karst_sinkhole.php">karst sinkholes</a>, which can drain ponds, and remember that much of Kentucky is <a href="https://kygs.uky.edu/research/landslides/">landslide-prone</a>. Larger dams need a <a href="https://eec.ky.gov/Environmental-Protection/Water/FloodDrought/Pages/DamSafety.aspx">state permit</a>, and work in a stream floodplain needs approval too. Call <a href="https://kentucky811.org/process/">Kentucky 811</a> at least 2 full working days before digging.</p>
+</div>
+
 <h2 id="topics">Browse by topic</h2>
 <ul class="grid">
 {% for t in topics %}
@@ -24,7 +28,7 @@ layout: default
 <div class="land-grid">
 {% for lt in w.land_types %}
   <section class="card land-card" id="land-{{ lt.id }}">
-    <h3>{{ lt.name }}</h3>
+    <h3><a href="/farms/wiki/land/{{ lt.id }}/">{{ lt.name }}</a></h3>
     <p>{{ lt.blurb }}</p>
     <ul class="land-topics">
     {% for t in topics %}{% if t.land contains lt.id %}<li><a href="/farms/wiki/{{ t.slug }}/">{{ t.title }}</a></li>{% endif %}{% endfor %}

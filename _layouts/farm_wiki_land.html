@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign w = site.data.farm_wiki %}
+{% assign topics = w.topics | sort: "order" %}
+{% assign lt = nil %}
+{% for x in w.land_types %}{% if x.id == page.land %}{% assign lt = x %}{% endif %}{% endfor %}
+<p class="kicker"><a href="/farms/wiki/">&larr; Farm projects wiki</a></p>
+<article class="post farm-item wiki-topic wiki-body">
+  <p class="post-meta"><span class="tag">Land type</span></p>
+  <h1>{{ lt.name }}</h1>
+  <p class="lede">{{ lt.blurb }}</p>
+
+  {{ content }}
+
+  <h2>Topics that fit</h2>
+  <ul class="land-tags topic-nav">
+  {% for t in topics %}{% if t.land contains lt.id %}<li><a href="/farms/wiki/{{ t.slug }}/">{{ t.title }}</a></li>{% endif %}{% endfor %}
+  </ul>
+
+  <h2>Other kinds of land</h2>
+  <ul class="land-tags topic-nav">
+  {% for o in w.land_types %}{% unless o.id == lt.id %}<li><a href="/farms/wiki/land/{{ o.id }}/">{{ o.name }}</a></li>{% endunless %}{% endfor %}
+    <li><a href="/farms/wiki/landowners-developers/">For landowners and developers</a></li>
+  </ul>
+
+  <p class="small wiki-license">This wiki is free and open. Unless noted otherwise, its content is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Linked sites belong to their owners and keep their own terms.</p>
+  <p class="post-foot"><a href="/farms/wiki/#land">&larr; Back to the Farm projects wiki</a></p>
+</article>
