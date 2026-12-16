@@ -61,3 +61,42 @@ Pre-reveal pages (`revealed: false`) show only the TRN, start time, target hash 
 3. Commit and push to `main`. When revealing a session, set `revealed: true`; the files and hashes stay the same.
 
 Don't put any example or test sessions in the repo. The `_sessions` folder doesn't exist until the first approved session.
+
+## Farm projects wiki
+
+The wiki lives at `https://james.cockerh.am/farms/wiki/`, inside the Farms section. The hub lists the topics and a second way to browse, "Start with the land you have". Topic pages are at `/farms/wiki/<topic>/`, and `/farms/wiki/landowners-developers/` is the page for landowners and developers.
+
+All wiki text, topics, land types and outbound links are in one file: `_data/farm_wiki.yml`.
+
+**Add a link to an existing topic.** Under that topic's `links:` list, add:
+```yaml
+      - title: Page title
+        source: Appropedia        # the site it comes from
+        url: https://www.appropedia.org/Example
+        note: One short line on what the page offers.   # optional
+```
+Only link pages you have opened yourself and that load (HTTP 200). Don't invent links.
+
+**Add a guide or recipe from this site to a topic.** Under that topic's `site_pages:` list, add:
+```yaml
+      - title: Page title
+        url: /farms/recipes/example/
+        kind: Recipe             # or Guide
+        note: One short line.    # optional
+```
+
+**Add a new topic.**
+1. Add a new entry to `topics:` in `_data/farm_wiki.yml`, copying an existing topic. Give it a new `slug` (lowercase-with-hyphens), a `title`, the next `order` number, a `summary`, an `intro` of 2-4 plain sentences, `land:` (any of `apartment`, `city-lot`, `acreage`, `hillside`), and its `site_pages:` and `links:`.
+2. Create `_farm_wiki/<slug>.md` containing only:
+   ```yaml
+   ---
+   topic: <slug>                 # must match the slug in _data/farm_wiki.yml
+   title: "Topic title"           # used for the browser tab and search results
+   description: "One sentence"    # optional; same as the topic summary
+   ---
+   ```
+   This publishes the topic at `/farms/wiki/<slug>/`. Don't rename a slug once it has been shared.
+
+**Land types.** The four land types are listed under `land_types:`. A topic shows up under each land type named in its `land:` list, and those land types appear as "Fits" tags on the topic page.
+
+The wiki content is shared under CC BY-SA 4.0. Only publish wiki content James has approved. Never include home addresses, land or lot locations, family names, work details, contact details or homelab details.
